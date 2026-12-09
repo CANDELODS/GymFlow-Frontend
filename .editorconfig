@@ -1,0 +1,8 @@
+root = true # Indicamos que es el punto de referencial principal de la configuración.
+
+[*]
+charset = utf-8
+end_of_line = lf # Especificamos el formato de salto de linea.
+insert_final_newline = true # Los archivos deben terminar con un salto de linea.
+indent_style = space # La identación será con espacios y no tabulaciones.
+indent_size = 2 # Cada nivel de identación debe tener 2 espacios.
