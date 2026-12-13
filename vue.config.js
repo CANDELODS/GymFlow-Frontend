@@ -2,9 +2,8 @@ const { defineConfig } = require("@vue/cli-service");
 module.exports = defineConfig({
   transpileDependencies: true,
 
-  devServer:{
+  devServer: {
     host: "gymflow.test",
     port: 8080,
   },
-  
 });

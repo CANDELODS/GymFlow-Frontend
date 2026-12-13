@@ -1,0 +1,111 @@
+@use 'variables' as v;
+
+
+// ============================================
+// MEDIA QUERIES
+// ============================================
+
+// Mobile First
+
+@mixin media-phone {
+    @media (min-width: v.$breakpoint-phone) {
+        @content;
+    }
+}
+
+@mixin media-tablet {
+    @media (min-width: v.$breakpoint-tablet) {
+        @content;
+    }
+}
+
+@mixin media-desktop {
+    @media (min-width: v.$breakpoint-desktop) {
+        @content;
+    }
+}
+
+@mixin media-xl-desktop {
+    @media (min-width: v.$breakpoint-xl-desktop) {
+        @content;
+    }
+}
+
+
+// ============================================
+// CONTENEDORES
+// ============================================
+
+@mixin container($max-width: 120rem) {
+    width: min(calc(100% - 3.2rem), $max-width);
+    margin-inline: auto;
+}
+
+
+// ============================================
+// GRID
+// ============================================
+
+@mixin grid($columns: 1, $gap: v.$spacing-md) {
+    display: grid;
+    grid-template-columns: repeat($columns, minmax(0, 1fr));
+    gap: $gap;
+}
+
+
+// ============================================
+// FLEXBOX
+// ============================================
+
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@mixin flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+// ============================================
+// SOMBRAS
+// ============================================
+
+@mixin shadow($level: md) {
+    @if $level ==sm {
+        box-shadow: v.$shadow-sm;
+    }
+
+    @else if $level ==md {
+        box-shadow: v.$shadow-md;
+    }
+
+    @else if $level ==lg {
+        box-shadow: v.$shadow-lg;
+    }
+}
+
+
+// ============================================
+// UTILIDADES
+// ============================================
+
+@mixin reset-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+@mixin text-truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@mixin focus-ring {
+    outline: 2px solid v.$color-primary;
+    outline-offset: 2px;
+}

@@ -1,0 +1,104 @@
+@use '../base/variables' as v;
+@use '../base/mixins' as m;
+
+// ============================================
+// CONTENEDOR DE CARDS
+// ============================================
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: v.$spacing-md;
+
+    @include m.media-tablet {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include m.media-desktop {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+// ============================================
+// CARD BASE
+// ============================================
+
+.card {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    height: 100%;
+    min-height: 16rem;
+    padding: v.$spacing-lg;
+
+    background-color: v.$color-surface;
+    border: 1px solid v.$color-border;
+    border-radius: v.$radius-lg;
+
+    @include m.shadow(sm);
+}
+
+// ============================================
+// ESTRUCTURA INTERNA
+// ============================================
+
+.card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: v.$spacing-sm;
+    margin-bottom: v.$spacing-md;
+}
+
+.card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: v.$spacing-sm;
+    margin-top: auto;
+    padding-top: v.$spacing-md;
+}
+
+// ============================================
+// ELEMENTOS DE CONTENIDO
+// ============================================
+
+.card__title {
+    font-size: 1.6rem;
+    font-weight: v.$font-weight-semibold;
+    color: v.$color-text-primary;
+}
+
+.card__description {
+    color: v.$color-text-secondary;
+    font-size: 1.4rem;
+    line-height: 1.5;
+}
+
+// ============================================
+// VARIANTES
+// ============================================
+
+.card--interactive {
+    cursor: pointer;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+
+    &:hover {
+        border-color: v.$color-primary;
+        @include m.shadow(md);
+    }
+
+    &:focus-visible {
+        @include m.focus-ring;
+    }
+}

@@ -1,0 +1,46 @@
+@use 'variables' as v;
+
+// ============================================
+// CONFIGURACIÓN GLOBAL
+// ============================================
+
+html {
+    font-size: 62.5%;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+
+// ============================================
+// DOCUMENTO
+// ============================================
+
+body {
+    min-width: 320px;
+    min-height: 100vh;
+
+    font-family: v.$font-family-primary;
+    font-size: 1.6rem;
+    font-weight: v.$font-weight-regular;
+    line-height: 1.5;
+
+    color: v.$color-text-primary;
+    background-color: v.$color-background;
+}
+
+
+// ============================================
+// ELEMENTOS GENERALES
+// Heredarán la tipografía del body
+// ============================================
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}

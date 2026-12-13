@@ -1,0 +1,105 @@
+@use '../base/variables' as v;
+@use '../base/mixins' as m;
+
+// ============================================
+// CAMPO DE FORMULARIO
+// ============================================
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: v.$spacing-xs;
+    width: 100%;
+}
+
+// ============================================
+// ETIQUETAS
+// ============================================
+
+.form-field__label {
+    color: v.$color-text-primary;
+    font-size: 1.4rem;
+    font-weight: v.$font-weight-medium;
+}
+
+// ============================================
+// INPUTS, SELECTS Y TEXTAREAS
+// ============================================
+
+.form-field__input,
+.form-field__select,
+.form-field__textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 1rem 1.2rem;
+
+    border: 1px solid v.$color-border;
+    border-radius: v.$radius-md;
+
+    color: v.$color-text-primary;
+    background-color: v.$color-surface;
+
+    font-family: inherit;
+    font-size: 1.4rem;
+    line-height: 1.5;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+
+    &::placeholder {
+        color: v.$color-text-disabled;
+    }
+
+    &:focus {
+        outline: none;
+        border-color: v.$color-primary;
+        box-shadow: 0 0 0 3px rgba(46, 115, 201, 0.12);
+    }
+
+    &:disabled {
+        color: v.$color-text-disabled;
+        background-color: v.$color-background;
+        cursor: not-allowed;
+    }
+}
+
+// ============================================
+// TEXTAREA
+// ============================================
+
+.form-field__textarea {
+    min-height: 10rem;
+    resize: vertical;
+}
+
+// ============================================
+// MENSAJES DE AYUDA Y ERROR
+// ============================================
+
+.form-field__help {
+    color: v.$color-text-secondary;
+    font-size: 1.2rem;
+}
+
+.form-field__error {
+    color: v.$color-danger;
+    font-size: 1.2rem;
+}
+
+// ============================================
+// ESTADO DE VALIDACIÓN
+// ============================================
+
+.form-field--error {
+
+    .form-field__input,
+    .form-field__select,
+    .form-field__textarea {
+        border-color: v.$color-danger;
+
+        &:focus {
+            box-shadow: 0 0 0 3px rgba(214, 69, 69, 0.12);
+        }
+    }
+}

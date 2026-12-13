@@ -3,7 +3,7 @@ import axios from "axios";
 const api = axios.create({
   baseURL: process.env.VUE_APP_API_URL, // Dirección base del Backend Laravel.
   withCredentials: true, // Permite enviar y recibir cookies.
-  withXSRFToken: true, // Permite enviar el token CSRF en las solicitudes correspondientes.
+  withXSRFToken: true, // Permite enviar el token CSRF en las solicitudes correspondientes automáticamente.
   headers: {
     Accept: "application/json",
   },

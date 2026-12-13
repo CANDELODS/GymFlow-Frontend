@@ -1,0 +1,70 @@
+@use 'variables' as v;
+
+// ============================================
+// ENCABEZADOS
+// ============================================
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin: 0;
+    font-weight: v.$font-weight-semibold;
+    line-height: 1.2;
+    color: v.$color-text-primary;
+}
+
+h1 {
+    font-size: 2.8rem;
+}
+
+h2 {
+    font-size: 2.4rem;
+}
+
+h3 {
+    font-size: 2rem;
+}
+
+h4 {
+    font-size: 1.8rem;
+}
+
+h5 {
+    font-size: 1.6rem;
+}
+
+h6 {
+    font-size: 1.4rem;
+}
+
+
+// ============================================
+// PÁRRAFOS
+// ============================================
+
+p {
+    margin: 0;
+    line-height: 1.5;
+}
+
+
+// ============================================
+// ENLACES
+// ============================================
+
+a {
+    color: v.$color-primary;
+    text-decoration: none;
+}
+
+
+// ============================================
+// TEXTO SECUNDARIO
+// ============================================
+
+.text-secondary {
+    color: v.$color-text-secondary;
+}

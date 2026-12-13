@@ -1,0 +1,274 @@
+@use '../base/variables' as v;
+@use '../base/mixins' as m;
+
+// ============================================
+// PÁGINA DE INICIO DE SESIÓN
+// ============================================
+
+.login-page {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: v.$spacing-md;
+
+    overflow: hidden;
+    background-color: v.$color-background;
+
+    // Decoración geométrica del fondo
+    &::before,
+    &::after {
+        position: absolute;
+        z-index: 0;
+        width: 28rem;
+        height: 8rem;
+
+        content: '';
+        background: linear-gradient(135deg,
+                transparent,
+                rgba(46, 115, 201, 0.05));
+        transform: rotate(-45deg);
+        pointer-events: none;
+    }
+
+    &::before {
+        top: 15%;
+        right: -12rem;
+    }
+
+    &::after {
+        bottom: 15%;
+        left: -12rem;
+    }
+}
+
+// ============================================
+// TARJETA DE INICIO DE SESIÓN
+// ============================================
+
+.login-card {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: 85rem;
+    padding: v.$spacing-xl v.$spacing-md;
+
+    background-color: v.$color-surface;
+    border: 1px solid rgba(229, 234, 240, 0.8);
+    border-radius: v.$radius-xl;
+
+    @include m.shadow(md);
+
+    @include m.media-tablet {
+        padding: 4.8rem 6.4rem;
+    }
+
+    @include m.media-desktop {
+        padding: 6.4rem 7.2rem;
+    }
+}
+
+// ============================================
+// IDENTIDAD DE GYMFLOW
+// ============================================
+
+.login-card__brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin-bottom: v.$spacing-xl;
+    text-align: center;
+}
+
+.login-card__logo {
+    display: block;
+    width: 100%;
+    max-width: 32rem;
+    height: auto;
+    object-fit: contain;
+}
+
+.login-card__tagline {
+    margin-top: v.$spacing-sm;
+
+    color: v.$color-text-secondary;
+    font-size: 1.5rem;
+    font-weight: v.$font-weight-regular;
+    text-align: center;
+
+    @include m.media-tablet {
+        font-size: 1.8rem;
+    }
+}
+
+// ============================================
+// FORMULARIO
+// ============================================
+
+.login-card__form {
+    display: flex;
+    flex-direction: column;
+    gap: v.$spacing-md;
+    width: 100%;
+}
+
+.login-card__submit {
+    width: 100%;
+    min-height: 5.6rem;
+    margin-top: v.$spacing-sm;
+
+    font-size: 1.6rem;
+    font-weight: v.$font-weight-semibold;
+}
+
+// ============================================
+// TÍTULO DEL FORMULARIO
+// ============================================
+
+.login-card__title {
+    margin-bottom: v.$spacing-sm;
+
+    font-size: 2.2rem;
+    font-weight: v.$font-weight-semibold;
+    text-align: center;
+
+    @include m.media-tablet {
+        font-size: 2.4rem;
+    }
+}
+
+// ============================================
+// CAMPOS CON ICONOS
+// ============================================
+
+.login-card__input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.login-card__input {
+    min-height: 4.8rem;
+    padding-left: 4.2rem;
+}
+
+.login-card__input-icon {
+    position: absolute;
+    left: 1.4rem;
+    display: flex;
+    align-items: center;
+
+    color: v.$color-text-secondary;
+    pointer-events: none;
+}
+
+// ============================================
+// MENSAJE DE ERROR
+// ============================================
+
+.login-card__error {
+    padding: v.$spacing-sm v.$spacing-md;
+
+    color: v.$color-danger;
+    background-color: v.$color-danger-light;
+    border-radius: v.$radius-sm;
+
+    font-size: 1.3rem;
+    line-height: 1.5;
+}
+
+// ============================================
+// ICONOS DE LOS CAMPOS
+// ============================================
+
+.login-card__input-icon {
+    svg {
+        display: block;
+        width: 2rem;
+        height: 2rem;
+    }
+}
+
+// ============================================
+// VISIBILIDAD DE LA CONTRASEÑA
+// ============================================
+
+.login-card__input {
+    padding-right: 4.8rem;
+}
+
+.login-card__password-toggle {
+    position: absolute;
+    right: 1.2rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 3.2rem;
+    height: 3.2rem;
+    padding: 0;
+
+    color: v.$color-text-secondary;
+    background: transparent;
+    border: none;
+    border-radius: v.$radius-sm;
+
+    cursor: pointer;
+
+    &:hover {
+        color: v.$color-primary;
+    }
+
+    &:focus-visible {
+        outline: 2px solid v.$color-primary;
+        outline-offset: 2px;
+    }
+
+    svg {
+        width: 2rem;
+        height: 2rem;
+    }
+}
+
+// ============================================
+// ICONO DEL BOTÓN
+// ============================================
+
+.login-card__submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: v.$spacing-sm;
+}
+
+.login-card__submit-icon {
+    width: 2rem;
+    height: 2rem;
+    flex-shrink: 0;
+}
+
+// ============================================
+// VALIDACIÓN DE CAMPOS
+// ============================================
+
+.form-field__input--error {
+    border-color: v.$color-danger;
+
+    &:focus {
+        border-color: v.$color-danger;
+    }
+}
+
+.form-field__error {
+    margin-top: v.$spacing-xs;
+
+    color: v.$color-danger;
+    font-size: 1.3rem;
+    line-height: 1.4;
+}

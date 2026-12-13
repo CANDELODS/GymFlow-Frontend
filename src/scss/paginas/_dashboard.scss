@@ -1,0 +1,143 @@
+@use '../base/variables' as v;
+@use '../base/mixins' as m;
+
+// ============================================
+// CONTENEDOR DEL DASHBOARD
+// ============================================
+
+.dashboard-page {
+    display: flex;
+    flex-direction: column;
+    gap: v.$spacing-lg;
+    width: 100%;
+    min-width: 0;
+}
+
+// ============================================
+// ENCABEZADO
+// ============================================
+
+.dashboard-page__header {
+    display: flex;
+    flex-direction: column;
+    gap: v.$spacing-xs;
+}
+
+.dashboard-page__title {
+    font-size: 2.4rem;
+    font-weight: v.$font-weight-semibold;
+    color: v.$color-text-primary;
+
+    @include m.media-tablet {
+        font-size: 2.8rem;
+    }
+}
+
+.dashboard-page__description {
+    color: v.$color-text-secondary;
+    font-size: 1.4rem;
+}
+
+// ============================================
+// INDICADORES
+// ============================================
+
+.dashboard-page__indicators {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: v.$spacing-md;
+
+    @include m.media-phone {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include m.media-desktop {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+// ============================================
+// TARJETAS DE INDICADORES
+// ============================================
+
+.dashboard-indicator {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    min-width: 0;
+    min-height: 15rem;
+    height: 100%;
+    padding: v.$spacing-lg;
+
+    background-color: v.$color-surface;
+    border: 1px solid v.$color-border;
+    border-radius: v.$radius-lg;
+
+    @include m.shadow(sm);
+}
+
+.dashboard-indicator__label {
+    color: v.$color-text-secondary;
+    font-size: 1.4rem;
+    font-weight: v.$font-weight-medium;
+}
+
+.dashboard-indicator__value {
+    margin-top: v.$spacing-md;
+
+    color: v.$color-text-primary;
+    font-size: 2.8rem;
+    font-weight: v.$font-weight-bold;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+// ============================================
+// SECCIONES DE INFORMACIÓN
+// ============================================
+
+.dashboard-page__section {
+    display: flex;
+    flex-direction: column;
+    gap: v.$spacing-md;
+    min-width: 0;
+}
+
+.dashboard-page__section-title {
+    font-size: 1.8rem;
+    font-weight: v.$font-weight-semibold;
+}
+
+// ============================================
+// CONTENEDOR DE GRÁFICOS
+// ============================================
+
+.dashboard-page__charts {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: v.$spacing-md;
+
+    @include m.media-desktop {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.dashboard-chart {
+    min-width: 0;
+    min-height: 28rem;
+    padding: v.$spacing-lg;
+
+    background-color: v.$color-surface;
+    border: 1px solid v.$color-border;
+    border-radius: v.$radius-lg;
+
+    @include m.shadow(sm);
+}
+
+.dashboard-chart__title {
+    margin-bottom: v.$spacing-lg;
+
+    font-size: 1.6rem;
+    font-weight: v.$font-weight-semibold;
+}
