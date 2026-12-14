@@ -1,0 +1,404 @@
+@use '../base/variables' as v;
+@use '../base/mixins' as m;
+
+// ============================================
+// ESTRUCTURA PRINCIPAL
+// ============================================
+
+.admin-layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+
+    @include m.media-desktop {
+        flex-direction: row;
+    }
+}
+
+.admin-layout__content {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    background-color: v.$color-background;
+}
+
+.admin-layout__main {
+    flex: 1;
+    min-width: 0;
+    padding: v.$spacing-md;
+
+    @include m.media-tablet {
+        padding: v.$spacing-xl;
+    }
+
+    @include m.media-desktop {
+        padding: v.$spacing-2xl;
+    }
+}
+
+// ============================================
+// BARRA LATERAL
+// ============================================
+
+.admin-sidebar {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+    padding: v.$spacing-md;
+
+    background-color: v.$color-surface;
+    color: v.$color-text-primary;
+    border-bottom: 1px solid v.$color-border;
+
+    @include m.media-desktop {
+        position: sticky;
+        top: 0;
+
+        width: 26rem;
+        min-width: 26rem;
+        height: 100vh;
+        padding: v.$spacing-lg v.$spacing-md;
+
+        border-right: 1px solid v.$color-border;
+        border-bottom: none;
+
+        overflow-y: auto;
+    }
+}
+
+// ============================================
+// IDENTIDAD DE GYMFLOW
+// ============================================
+
+.admin-sidebar__brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: v.$spacing-sm 0 v.$spacing-lg;
+
+    @include m.media-desktop {
+        justify-content: center;
+        padding: 0 v.$spacing-sm v.$spacing-xl;
+    }
+}
+
+.admin-sidebar__logo {
+    display: block;
+    width: 15rem;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+// ============================================
+// NAVEGACIÓN
+// ============================================
+
+.admin-sidebar__navigation {
+    display: flex;
+    flex-direction: column;
+    gap: v.$spacing-md;
+
+    @include m.media-desktop {
+        gap: v.$spacing-xl;
+    }
+}
+
+.admin-sidebar__section {
+    min-width: 0;
+}
+
+.admin-sidebar__section-title {
+    display: none;
+
+    @include m.media-desktop {
+        display: block;
+        margin: 0 0 v.$spacing-sm;
+        padding: 0 v.$spacing-sm;
+
+        color: v.$color-text-secondary;
+        font-size: 1.1rem;
+        font-weight: v.$font-weight-semibold;
+        letter-spacing: 0.08em;
+    }
+}
+
+// ============================================
+// LISTA DE OPCIONES
+// ============================================
+
+.admin-sidebar__list {
+    @include m.reset-list;
+
+    display: flex;
+    gap: v.$spacing-xs;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x;
+
+    @include m.media-desktop {
+        flex-direction: column;
+        gap: v.$spacing-xs;
+        overflow: visible;
+    }
+}
+
+// ============================================
+// ENLACES DE NAVEGACIÓN
+// ============================================
+
+.admin-sidebar__link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: v.$spacing-sm;
+
+    min-height: 4.4rem;
+    padding: v.$spacing-sm v.$spacing-md;
+
+    border-radius: v.$radius-md;
+
+    color: v.$color-text-secondary;
+    font-size: 1.3rem;
+    font-weight: v.$font-weight-medium;
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+
+    @include m.media-desktop {
+        justify-content: flex-start;
+        padding: v.$spacing-sm v.$spacing-md;
+        font-size: 1.4rem;
+    }
+
+    &:not(.admin-sidebar__link--disabled):not(.admin-sidebar__link--active):hover {
+        background-color: v.$color-background;
+        color: v.$color-text-primary;
+    }
+
+    &:focus-visible {
+        @include m.focus-ring;
+    }
+}
+
+// ============================================
+// ICONOS
+// ============================================
+
+.admin-sidebar__icon {
+    flex-shrink: 0;
+    width: 1.9rem;
+    height: 1.9rem;
+    stroke-width: 1.8;
+}
+
+// ============================================
+// OPCIÓN ACTIVA
+// ============================================
+
+.admin-sidebar__link--active {
+    background-color: v.$color-primary-light;
+    color: v.$color-primary;
+
+    &:hover {
+        background-color: v.$color-primary-light;
+        color: v.$color-primary-dark;
+    }
+}
+
+// ============================================
+// OPCIONES NO DISPONIBLES
+// ============================================
+
+.admin-sidebar__link--disabled {
+    color: v.$color-text-disabled;
+    cursor: default;
+}
+
+// ============================================
+// ENCABEZADO
+// ============================================
+
+.admin-header {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: v.$spacing-md;
+
+    min-height: 7.2rem;
+    padding: v.$spacing-sm v.$spacing-md;
+
+    background-color: v.$color-surface;
+    border-bottom: 1px solid v.$color-border;
+
+    @include m.media-tablet {
+        padding: v.$spacing-md v.$spacing-xl;
+    }
+
+    @include m.media-desktop {
+        padding: v.$spacing-md v.$spacing-2xl;
+    }
+}
+
+// ============================================
+// INFORMACIÓN DE LA PÁGINA
+// ============================================
+
+.admin-header__page {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.admin-header__brand {
+    color: v.$color-text-disabled;
+    font-size: 1rem;
+    font-weight: v.$font-weight-bold;
+    letter-spacing: 0.12em;
+}
+
+.admin-header__title {
+    margin: 0;
+    color: v.$color-text-primary;
+    font-size: 1.8rem;
+    font-weight: v.$font-weight-semibold;
+}
+
+// ============================================
+// INFORMACIÓN DEL USUARIO
+// ============================================
+
+.admin-header__user {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.admin-header__user-button {
+    display: flex;
+    align-items: center;
+    gap: v.$spacing-sm;
+
+    padding: v.$spacing-xs;
+    border: none;
+    border-radius: v.$radius-md;
+
+    background-color: transparent;
+    color: v.$color-text-primary;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+
+    &:hover {
+        background-color: v.$color-background;
+    }
+
+    &:focus-visible {
+        @include m.focus-ring;
+    }
+}
+
+.admin-header__user-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.1rem;
+}
+
+.admin-header__username {
+    max-width: 14rem;
+    color: v.$color-text-primary;
+    font-size: 1.3rem;
+    font-weight: v.$font-weight-medium;
+
+    @include m.text-truncate;
+}
+
+.admin-header__role {
+    color: v.$color-text-secondary;
+    font-size: 1.1rem;
+}
+
+.admin-header__chevron {
+    width: 1.6rem;
+    height: 1.6rem;
+    color: v.$color-text-secondary;
+
+    transition: transform 0.2s ease;
+}
+
+.admin-header__chevron--open {
+    transform: rotate(180deg);
+}
+
+// ============================================
+// MENÚ DESPLEGABLE
+// ============================================
+
+.admin-header__dropdown {
+    position: absolute;
+    top: calc(100% + 0.8rem);
+    right: 0;
+    z-index: 5;
+
+    width: 19rem;
+    padding: v.$spacing-xs;
+
+    background-color: v.$color-surface;
+    border: 1px solid v.$color-border;
+    border-radius: v.$radius-md;
+
+    @include m.shadow(md);
+}
+
+.admin-header__dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: v.$spacing-sm;
+
+    width: 100%;
+    padding: v.$spacing-sm v.$spacing-md;
+
+    border: none;
+    border-radius: v.$radius-sm;
+
+    background-color: transparent;
+    color: v.$color-text-secondary;
+    font-size: 1.3rem;
+    text-align: left;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+
+    &:hover {
+        background-color: v.$color-danger-light;
+        color: v.$color-danger;
+    }
+
+    &:focus-visible {
+        @include m.focus-ring;
+    }
+}
+
+.admin-header__dropdown-icon {
+    width: 1.7rem;
+    height: 1.7rem;
+    flex-shrink: 0;
+}
