@@ -245,3 +245,93 @@ Durante el desarrollo se tendrán en cuenta los siguientes principios:
 - Respetar los contratos de comunicación definidos por el backend.
 - Implementar y validar las funcionalidades antes de integrarlas a la rama principal.
 - Mantener la documentación actualizada cuando se produzcan cambios relevantes en la arquitectura o configuración del proyecto.
+
+## 11. Pruebas E2E con Playwright
+
+Las pruebas automatizadas de extremo a extremo (*End-to-End Testing*) se implementarán mediante Playwright Test y TypeScript.
+
+Su objetivo es verificar el comportamiento de la aplicación desde la perspectiva del usuario, comprobando la interacción entre la interfaz, la navegación y los servicios del backend.
+
+### 11.1. Organización de las pruebas
+
+Las pruebas se ubicarán dentro de `tests/e2e/`, organizadas por funcionalidad.
+
+Cada funcionalidad tendrá su propio directorio y los archivos de prueba utilizarán la extensión `.spec.ts`.
+
+Ejemplo:
+
+```text
+tests/
+└── e2e/
+    ├── auth/
+    │   └── login.spec.ts
+    └── session/
+        └── session.spec.ts
+```
+
+Se mantendrá esta organización a medida que se incorporen nuevas funcionalidades y escenarios de prueba.
+
+### 11.2. Nomenclatura y organización de escenarios
+
+Los escenarios deberán identificarse mediante un código único y un nombre descriptivo que permita reconocer fácilmente su propósito.
+
+Se utilizará `test.describe()` para agrupar los escenarios relacionados con una misma funcionalidad y `test()` para definir cada caso de prueba.
+
+Ejemplo:
+
+```typescript
+test.describe("Gestión de sesión", () => {
+  test("SES-01 - La aplicación recupera la sesión al recargar la página", async ({
+    page,
+  }) => {
+    // Implementación del escenario.
+  });
+});
+```
+
+Los códigos de los escenarios deberán mantener una identificación consistente dentro de cada funcionalidad.
+
+### 11.3. Estructura y legibilidad
+
+Las pruebas deberán mantener una estructura clara y comprensible.
+
+Se establecen los siguientes criterios:
+
+- Utilizar nombres descriptivos para los grupos y escenarios.
+- Incorporar comentarios cuando ayuden a explicar el propósito de las operaciones o las validaciones.
+- Utilizar `async/await` para gestionar las operaciones asíncronas.
+- Utilizar `expect()` para verificar los resultados esperados.
+- Evitar la duplicación de procedimientos mediante funciones auxiliares cuando sea conveniente.
+- Mantener cada escenario independiente, evitando que dependa del resultado de otra prueba.
+
+### 11.4. Localización de elementos y validaciones
+
+Se priorizarán los localizadores semánticos de Playwright, como:
+
+- `getByRole()`
+- `getByLabel()`
+- `getByText()`
+
+Estos localizadores permiten identificar elementos mediante su función, etiqueta o contenido, favoreciendo pruebas más cercanas a la interacción real del usuario.
+
+Las verificaciones se realizarán mediante las aserciones de Playwright, utilizando `expect()` y sus métodos correspondientes, como `toBeVisible()`, `toBeEnabled()` y `toHaveURL()`.
+
+Se evitará depender de selectores CSS o identificadores internos cuando exista una alternativa semántica adecuada.
+
+### 11.5. Variables de entorno
+
+Las pruebas utilizarán variables de entorno para configurar las direcciones de acceso y las credenciales de las cuentas de prueba.
+
+Estas variables se definirán en `.env.test.local`, tomando como referencia la plantilla `.env.example.test`.
+
+No se incluirán credenciales directamente en los archivos de prueba ni se publicará información sensible en el repositorio.
+
+### 11.6. Independencia y mantenimiento
+
+Cada prueba deberá preparar las condiciones necesarias para ejecutar su escenario de forma independiente.
+
+Se utilizarán las funciones auxiliares y los mecanismos de configuración de Playwright para evitar duplicaciones y facilitar el mantenimiento.
+
+Cuando se incorporen nuevas funcionalidades o cambie el comportamiento de la aplicación, deberán revisarse y actualizarse los escenarios E2E relacionados.
+
+Los cambios en las pruebas deberán conservar la correspondencia entre el comportamiento esperado y los requerimientos funcionales del sistema.

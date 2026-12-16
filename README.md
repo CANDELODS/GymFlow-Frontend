@@ -18,6 +18,7 @@ Aplicación web de **GymFlow**, un sistema de gestión administrativa para gimna
 | Lucide Vue Next | Iconografía de la interfaz. |
 | ESLint y Prettier | Análisis y formato del código. |
 | VitePress | Documentación técnica del proyecto. |
+| Playwright | Automatización de pruebas de extremo a extremo (E2E). |
 
 ## Funcionalidades
 
@@ -39,6 +40,7 @@ Para ejecutar el proyecto se requiere:
 - Node.js.
 - npm.
 - Git.
+- Laravel Herd, para ejecutar el Backend localmente.
 - Backend de GymFlow disponible para las operaciones que requieren comunicación con la API.
 
 ## Instalación
@@ -94,6 +96,32 @@ Para analizar y corregir problemas de estilo del código:
 ```bash
 npm run lint
 ```
+
+## Pruebas automatizadas
+
+El proyecto utiliza **Playwright** para ejecutar pruebas automatizadas de extremo a extremo (E2E), verificando los principales flujos de interacción de la aplicación.
+
+Para ejecutar las pruebas es necesario configurar las variables de entorno de prueba y mantener disponible el Backend de GymFlow.
+
+Ejecuta todas las pruebas:
+
+```bash
+npx playwright test
+```
+
+Para ejecutar las pruebas mostrando el navegador:
+
+```bash
+npx playwright test --headed
+```
+
+Para consultar el informe de resultados:
+
+```bash
+npx playwright show-report
+```
+
+La configuración detallada del entorno y los procedimientos de ejecución se encuentran en la [guía de instalación](docs/guide/installation.md).
 
 ## Documentación técnica
 

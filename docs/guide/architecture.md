@@ -10,40 +10,54 @@ La aplicación también dispone de directorios compartidos para centralizar los 
 
 ## 2. Estructura del proyecto
 
-La estructura principal del código fuente se organiza de la siguiente manera:
+La estructura principal del proyecto se organiza de la siguiente manera:
 
 ```text
-src/
-├── assets/
-│   └── images/
-├── components/
-│   └── navigation/
-│       ├── AdminHeader.vue
-│       └── AdminSidebar.vue
-├── layouts/
-│   └── AdminLayout.vue
-├── modules/
-│   └── auth/
-│       ├── components/
-│       ├── composables/
-│       ├── services/
-│       ├── types/
-│       └── views/
-├── router/
-├── scss/
-│   ├── base/
-│   ├── ui/
-│   ├── paginas/
-│   └── app.scss
-├── services/
-├── stores/
-├── types/
-├── views/
-├── App.vue
-└── main.ts
+gymflow-frontend/
+├── docs/
+├── public/
+├── src/
+│   ├── assets/
+│   │   └── images/
+│   ├── components/
+│   │   └── navigation/
+│   │       ├── AdminHeader.vue
+│   │       └── AdminSidebar.vue
+│   ├── layouts/
+│   │   └── AdminLayout.vue
+│   ├── modules/
+│   │   └── auth/
+│   │       ├── components/
+│   │       ├── composables/
+│   │       ├── services/
+│   │       ├── types/
+│   │       └── views/
+│   ├── router/
+│   ├── scss/
+│   │   ├── base/
+│   │   ├── ui/
+│   │   ├── paginas/
+│   │   └── app.scss
+│   ├── services/
+│   ├── stores/
+│   ├── types/
+│   ├── views/
+│   ├── App.vue
+│   └── main.ts
+├── tests/
+│   └── e2e/
+│       ├── auth/
+│       │   └── login.spec.ts
+│       └── session/
+│           └── session.spec.ts
+├── playwright.config.ts
+├── .env.example
+├── .env.example.test
+├── package.json
+└── vue.config.js
 ```
 
-Esta estructura representa la organización actual del proyecto y podrá ampliarse conforme se implementen los demás módulos funcionales.
+Esta estructura representa la organización actual del proyecto y podrá ampliarse conforme se implementen los demás módulos funcionales y escenarios de prueba.
 
 ## 3. Responsabilidad de los directorios
 
@@ -212,4 +226,32 @@ La evolución de la arquitectura seguirá estos principios:
 - **Escalabilidad:** los nuevos módulos se incorporarán sin afectar innecesariamente a los existentes.
 
 La estructura podrá evolucionar conforme crezca la aplicación, manteniendo estos principios como referencia.
-```
+
+## 7. Organización de las pruebas E2E
+
+GymFlow utiliza Playwright para implementar pruebas automatizadas de extremo a extremo (*End-to-End Testing*), verificando el comportamiento de la aplicación mediante la interacción con un navegador.
+
+Las pruebas se encuentran fuera del directorio `src/`, ya que no forman parte del código funcional de la aplicación.
+
+Su estructura se organiza por funcionalidades:
+
+| Directorio | Responsabilidad |
+|---|---|
+| `tests/e2e/auth/` | Contiene las pruebas relacionadas con la autenticación, como el inicio de sesión y sus validaciones. |
+| `tests/e2e/session/` | Contiene las pruebas relacionadas con la gestión y recuperación de la sesión del usuario. |
+
+Los archivos de prueba utilizan la extensión `.spec.ts` y agrupan los escenarios correspondientes a cada funcionalidad.
+
+### Configuración de Playwright
+
+El archivo `playwright.config.ts`, ubicado en la raíz del proyecto, centraliza la configuración de las pruebas E2E, incluyendo:
+
+- Directorio donde se encuentran las pruebas.
+- Navegador utilizado para la ejecución.
+- URL base de la aplicación.
+- Configuración del servidor de desarrollo.
+- Generación de informes de resultados.
+
+Las variables de entorno utilizadas durante las pruebas se mantienen separadas de las variables de desarrollo, evitando mezclar las configuraciones de ambos entornos.
+
+Esta organización permite mantener las pruebas independientes del código funcional, facilitando su ejecución, mantenimiento y ampliación conforme se incorporen nuevas funcionalidades.
