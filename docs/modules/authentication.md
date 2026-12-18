@@ -8,7 +8,7 @@ El módulo de autenticación permite que los usuarios administrativos autorizado
 
 La autenticación se realiza mediante Laravel Sanctum, utilizando el mecanismo de sesiones basado en cookies para aplicaciones SPA.
 
-El módulo es responsable de gestionar el inicio y cierre de sesión, recuperar la sesión existente, mantener la información del usuario autenticado y comunicar los resultados de las operaciones a la interfaz.
+El módulo es responsable de gestionar el inicio y cierre de sesión, recuperar la sesión existente, mantener la información del usuario autenticado y gestionar el cambio de contraseña.
 
 Los roles administrativos contemplados son:
 
@@ -26,14 +26,17 @@ src/
 ├── modules/
 │   └── auth/
 │       ├── components/
+│       │   ├── ChangePasswordForm.vue
 │       │   └── LoginForm.vue
 │       ├── composables/
+│       │   ├── useChangePasswordValidation.ts
 │       │   └── useLoginValidation.ts
 │       ├── services/
 │       │   └── authService.ts
 │       ├── types/
 │       │   └── auth.ts
 │       └── views/
+│           ├── ChangePasswordView.vue
 │           └── LoginView.vue
 ├── services/
 │   └── api.ts
@@ -46,10 +49,13 @@ src/
 | Archivo | Responsabilidad |
 |---|---|
 | `LoginForm.vue` | Presenta el formulario de inicio de sesión, administra sus campos y realiza las validaciones locales. |
-| `useLoginValidation.ts` | Encapsula la lógica de validación de los campos del formulario. |
+| `ChangePasswordForm.vue` | Presenta el formulario de cambio de contraseña, administra sus campos y muestra los errores de validación. |
+| `useLoginValidation.ts` | Encapsula la lógica de validación de los campos del formulario de inicio de sesión. |
+| `useChangePasswordValidation.ts` | Encapsula las validaciones locales del formulario de cambio de contraseña. |
 | `LoginView.vue` | Coordina el proceso de inicio de sesión, gestiona los errores y realiza la redirección correspondiente. |
-| `authService.ts` | Centraliza las solicitudes HTTP relacionadas con la autenticación. |
-| `auth.ts` (types) | Define los roles, las estructuras de usuario, las credenciales y las respuestas de validación. |
+| `ChangePasswordView.vue` | Coordina el proceso de cambio de contraseña, gestiona las respuestas del backend y realiza la limpieza del estado de autenticación y la redirección posterior. |
+| `authService.ts` | Centraliza las solicitudes HTTP relacionadas con la autenticación y el cambio de contraseña. |
+| `auth.ts` (types) | Define los roles, las estructuras de usuario, las credenciales y las respuestas de validación y cambio de contraseña. |
 | `api.ts` | Proporciona la instancia centralizada de Axios utilizada para comunicarse con Laravel. |
 | `auth.ts` (store) | Administra el estado global de autenticación mediante Pinia. |
 
@@ -72,6 +78,9 @@ La autenticación utiliza los siguientes endpoints:
 | `POST` | `/login` | Envía las credenciales para iniciar sesión. |
 | `GET` | `/api/user` | Obtiene la información del usuario autenticado. |
 | `POST` | `/logout` | Cierra la sesión del usuario. |
+| `PUT` | `/api/usuario/contrasena` | Actualiza la contraseña del usuario autenticado. |
+
+El endpoint de cambio de contraseña requiere autenticación y está disponible para los roles administrativos autorizados.
 
 La configuración de Axios y los endpoints utilizados permiten mantener la comunicación centralizada y consistente con el backend.
 
@@ -133,6 +142,32 @@ export interface ValidationErrorResponse {
 
 Permite identificar los errores asociados a los campos enviados y presentar mensajes comprensibles en el formulario.
 
+### 4.5. ChangePasswordData
+
+Define los datos necesarios para realizar el cambio de contraseña:
+
+```ts
+export interface ChangePasswordData {
+  contrasena_actual: string;
+  contrasena_nueva: string;
+  contrasena_nueva_confirmacion: string;
+}
+```
+
+Los campos corresponden con los parámetros esperados por el endpoint de actualización de contraseña del backend.
+
+### 4.6. ChangePasswordResponse
+
+Define la estructura de la respuesta exitosa del cambio de contraseña:
+
+```ts
+export interface ChangePasswordResponse {
+  mensaje: string;
+}
+```
+
+Permite representar el mensaje devuelto por el backend cuando la contraseña se actualiza correctamente.
+
 ## 5. Servicio de autenticación
 
 El archivo `authService.ts` centraliza las operaciones de autenticación y utiliza la instancia compartida de Axios.
@@ -145,10 +180,13 @@ Sus métodos son:
 | `login(credentials)` | Obtiene la cookie CSRF y posteriormente envía las credenciales. |
 | `getAuthenticatedUser()` | Consulta la información del usuario autenticado. |
 | `logout()` | Solicita el cierre de sesión al backend. |
+| `changePassword(data)` | Envía los datos necesarios para actualizar la contraseña del usuario autenticado. |
 
 El método `login()` ejecuta primero la solicitud de la cookie CSRF y después envía las credenciales mediante `POST /login`.
 
 Una vez completado el inicio de sesión, el store consulta `/api/user` para obtener la información del usuario autenticado.
+
+Por su parte, `changePassword()` envía los datos del formulario mediante una solicitud `PUT` al endpoint `/api/usuario/contrasena`.
 
 ## 6. Gestión del estado con Pinia
 
@@ -181,6 +219,8 @@ El store utiliza la sintaxis de composición de Pinia y mantiene las siguientes 
 Las acciones utilizan `isLoading` para indicar el estado de las operaciones y garantizar que este indicador se restablezca mediante bloques `finally`.
 
 Durante `restoreSession()`, si Laravel responde con un código HTTP `401` o `403`, el usuario se considera no autenticado. Los demás errores se propagan para que puedan gestionarse en el proceso de inicialización de la aplicación.
+
+El cambio de contraseña se coordina desde `ChangePasswordView.vue` mediante el servicio de autenticación. Cuando la operación finaliza correctamente, la vista limpia la información del usuario autenticado en el store y redirige al usuario al inicio de sesión.
 
 ## 7. Flujo de inicio de sesión
 
@@ -333,7 +373,117 @@ El proceso es el siguiente:
 
 Si ocurre un error durante la solicitud, este se propaga para que pueda gestionarse desde el componente que inició la operación.
 
-## 10. Integración con Vue Router
+## 10. Flujo de cambio de contraseña
+
+El cambio de contraseña permite que el usuario administrativo autenticado actualice sus credenciales desde la interfaz de GymFlow.
+
+La funcionalidad está disponible para los roles `dueno` y `empleado` y utiliza el endpoint `PUT /api/usuario/contrasena`.
+
+El flujo general es el siguiente:
+
+```text
+Usuario administrativo autenticado
+              │
+              ▼
+     ChangePasswordView.vue
+              │
+              ▼
+    ChangePasswordForm.vue
+              │
+              ▼
+ Validación local del formulario
+              │
+       ┌──────┴──────┐
+       │             │
+    Inválido       Válido
+       │             │
+       ▼             ▼
+ Mostrar errores   Emitir submit
+                     │
+                     ▼
+             ChangePasswordView.vue
+                     │
+                     ▼
+          authService.changePassword()
+                     │
+                     ▼
+           PUT /api/usuario/contrasena
+                     │
+                     ▼
+                Laravel
+                     │
+              ┌──────┴──────┐
+              │             │
+            Error         Éxito
+              │             │
+              ▼             ▼
+       Mostrar errores   Limpiar usuario
+                         del auth Store
+                              │
+                              ▼
+                       Redirigir al login
+                              │
+                              ▼
+                  Mostrar notificación
+                    de cambio exitoso
+```
+
+### 10.1. Validación del formulario
+
+`ChangePasswordForm.vue` administra los campos correspondientes a la contraseña actual, la nueva contraseña y su confirmación.
+
+La lógica de validación se encuentra encapsulada en `useChangePasswordValidation.ts`.
+
+Antes de enviar los datos al backend, se verifican las siguientes condiciones:
+
+- Los tres campos son obligatorios.
+- La nueva contraseña debe tener una longitud mínima de ocho caracteres.
+- La nueva contraseña debe contener al menos un número.
+- La nueva contraseña debe contener al menos un carácter especial.
+- La nueva contraseña y su confirmación deben coincidir.
+- La nueva contraseña debe ser diferente de la contraseña actual.
+
+Las validaciones locales permiten proporcionar retroalimentación inmediata al usuario. Sin embargo, el backend mantiene la responsabilidad de validar los datos y verificar la contraseña actual.
+
+### 10.2. Envío de la solicitud
+
+Cuando el formulario supera las validaciones locales, `ChangePasswordView.vue` recibe los datos y ejecuta `authService.changePassword()`.
+
+El servicio envía una solicitud `PUT` al endpoint `/api/usuario/contrasena` con la siguiente estructura:
+
+```json
+{
+  "contrasena_actual": "contraseña actual",
+  "contrasena_nueva": "nueva contraseña",
+  "contrasena_nueva_confirmacion": "nueva contraseña"
+}
+```
+
+El backend verifica la contraseña actual y aplica las reglas de validación correspondientes antes de actualizar la contraseña del usuario.
+
+### 10.3. Manejo de errores
+
+Si el backend rechaza la solicitud, la vista procesa la respuesta y comunica los errores al formulario.
+
+Se contemplan los errores de validación asociados a los campos enviados y los errores generales de comunicación con el backend.
+
+Cuando la contraseña actual es incorrecta o la nueva contraseña no cumple las reglas establecidas, la operación no se considera exitosa y se mantienen los datos necesarios para que el usuario pueda corregir el formulario.
+
+### 10.4. Comportamiento después del cambio exitoso
+
+Cuando el backend confirma que la contraseña se actualizó correctamente, devuelve el mensaje correspondiente mediante la propiedad `mensaje`.
+
+Posteriormente, la vista:
+
+1. Limpia la información del usuario autenticado en el store de Pinia.
+2. Redirige al usuario a la vista de inicio de sesión mediante el parámetro `passwordChanged=true`.
+3. La vista de inicio de sesión presenta una notificación indicando que la contraseña se actualizó correctamente.
+
+El backend invalida las sesiones existentes y el token CSRF asociado al proceso de autenticación. Por este motivo, el usuario debe iniciar sesión nuevamente utilizando su nueva contraseña.
+
+No se ejecuta una solicitud adicional de cierre de sesión desde el frontend después del cambio exitoso, ya que el backend se encarga de invalidar las sesiones.
+
+## 11. Integración con Vue Router
 
 El módulo de autenticación trabaja junto con Vue Router para controlar el acceso a las rutas de la aplicación.
 
@@ -351,7 +501,7 @@ Cuando un usuario no autenticado intenta acceder a una ruta protegida, es rediri
 
 Las restricciones del frontend tienen como finalidad controlar la navegación y la experiencia de usuario. La validación definitiva de permisos y el acceso a los recursos protegidos corresponden al backend.
 
-## 11. Consideraciones de seguridad
+## 12. Consideraciones de seguridad
 
 La autenticación del frontend se apoya en las siguientes medidas:
 
@@ -361,10 +511,12 @@ La autenticación del frontend se apoya en las siguientes medidas:
 - Recuperación de la información del usuario mediante un endpoint protegido.
 - Control de navegación según el estado de autenticación y el rol del usuario.
 - Validación de permisos en el backend para las operaciones protegidas.
+- Verificación de la contraseña actual antes de permitir su actualización.
+- Invalidación de las sesiones existentes después de un cambio exitoso de contraseña.
 
 El estado de autenticación almacenado en Pinia se mantiene en memoria y se recupera desde el backend al iniciar la aplicación. No se utiliza como mecanismo de persistencia de credenciales.
 
-## 12. Estado actual del módulo
+## 13. Estado actual del módulo
 
 Actualmente, el módulo contempla las siguientes funcionalidades:
 
@@ -379,6 +531,10 @@ Actualmente, el módulo contempla las siguientes funcionalidades:
 | Cierre de sesión | Implementado |
 | Manejo de errores de autenticación | Implementado |
 | Control de navegación según autenticación y roles | Implementado |
-| Cambio de contraseña | Pendiente de implementación en el frontend |
+| Formulario de cambio de contraseña | Implementado |
+| Validaciones locales del cambio de contraseña | Implementado |
+| Actualización de contraseña mediante el backend | Implementado |
+| Manejo de errores del cambio de contraseña | Implementado |
+| Limpieza del estado y redirección después del cambio exitoso | Implementado |
 
-Las funcionalidades pendientes se incorporarán conforme avance el desarrollo del frontend, respetando los endpoints y las reglas de negocio definidas por el backend.
+Las funcionalidades del módulo se encuentran implementadas de acuerdo con los requerimientos definidos para la autenticación y el cambio de contraseña.

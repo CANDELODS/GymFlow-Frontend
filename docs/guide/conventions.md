@@ -258,22 +258,34 @@ Las pruebas se ubicarán dentro de `tests/e2e/`, organizadas por funcionalidad.
 
 Cada funcionalidad tendrá su propio directorio y los archivos de prueba utilizarán la extensión `.spec.ts`.
 
-Ejemplo:
+La estructura actual es la siguiente:
 
 ```text
 tests/
 └── e2e/
     ├── auth/
+    │   ├── auth.setup.ts
+    │   ├── change-password.spec.ts
     │   └── login.spec.ts
     └── session/
         └── session.spec.ts
 ```
+
+El archivo `auth.setup.ts` se encarga de preparar los estados de autenticación que utilizan las pruebas que requieren una sesión iniciada.
 
 Se mantendrá esta organización a medida que se incorporen nuevas funcionalidades y escenarios de prueba.
 
 ### 11.2. Nomenclatura y organización de escenarios
 
 Los escenarios deberán identificarse mediante un código único y un nombre descriptivo que permita reconocer fácilmente su propósito.
+
+Se utilizarán los siguientes prefijos para identificar los escenarios según su funcionalidad:
+
+| Prefijo | Funcionalidad |
+|---|---|
+| `AUTH` | Autenticación e inicio de sesión. |
+| `SES` | Gestión y recuperación de sesión. |
+| `CP` | Cambio de contraseña. |
 
 Se utilizará `test.describe()` para agrupar los escenarios relacionados con una misma funcionalidad y `test()` para definir cada caso de prueba.
 
@@ -318,7 +330,19 @@ Las verificaciones se realizarán mediante las aserciones de Playwright, utiliza
 
 Se evitará depender de selectores CSS o identificadores internos cuando exista una alternativa semántica adecuada.
 
-### 11.5. Variables de entorno
+### 11.5. Preparación y reutilización de sesiones
+
+El archivo tests/e2e/auth/auth.setup.ts prepara los estados de autenticación que utilizan las pruebas que requieren una sesión iniciada, mediante el mecanismo storageState de Playwright.
+
+El archivo de preparación realiza el inicio de sesión con las credenciales de prueba y almacena el estado de autenticación para que pueda reutilizarse en los contextos de las pruebas correspondientes.
+
+Se podrán utilizar estados de autenticación independientes cuando diferentes escenarios necesiten operar sobre sesiones que puedan invalidarse entre sí, como sucede con las pruebas de cierre de sesión.
+
+Cada prueba conservará su propio contexto de navegador. La reutilización de un archivo `storageState` no implica compartir el contexto entre pruebas, aunque sí permite partir de las mismas cookies de sesión.
+
+Los estados de autenticación se almacenarán en `playwright/.auth/` y no deberán incorporarse al control de versiones, ya que contienen información sensible de sesión.
+
+### 11.6. Variables de entorno
 
 Las pruebas utilizarán variables de entorno para configurar las direcciones de acceso y las credenciales de las cuentas de prueba.
 
@@ -326,7 +350,15 @@ Estas variables se definirán en `.env.test.local`, tomando como referencia la p
 
 No se incluirán credenciales directamente en los archivos de prueba ni se publicará información sensible en el repositorio.
 
-### 11.6. Independencia y mantenimiento
+### 11.7. Configuración y ejecución
+
+El archivo `playwright.config.ts` centralizará las opciones de configuración de Playwright, incluyendo los proyectos de ejecución, el navegador, la URL base, el servidor de desarrollo y la generación de informes.
+
+La configuración separa la preparación de las sesiones de autenticación de la ejecución de las pruebas en Chromium, estableciendo una dependencia entre ambos proyectos.
+
+La ejecución de las pruebas deberá realizarse mediante los comandos definidos en `package.json`, evitando configuraciones manuales innecesarias.
+
+### 11.8. Independencia y mantenimiento
 
 Cada prueba deberá preparar las condiciones necesarias para ejecutar su escenario de forma independiente.
 

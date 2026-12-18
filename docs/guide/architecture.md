@@ -47,9 +47,11 @@ gymflow-frontend/
 ├── tests/
 │   └── e2e/
 │       ├── auth/
-│       │   └── login.spec.ts
-│       └── session/
-│           └── session.spec.ts
+│       │   ├── login.spec.ts
+│       │   └── change-password.spec.ts
+│       ├── session/
+│       │   └── session.spec.ts
+│       └── auth.setup.ts
 ├── playwright.config.ts
 ├── .env.example
 ├── .env.example.test
@@ -106,7 +108,7 @@ La estructura interna de los módulos puede incluir:
 | `types/` | Interfaces y tipos de TypeScript específicos del módulo. |
 | `views/` | Vistas asociadas a las rutas de la funcionalidad. |
 
-El módulo `auth/` contiene actualmente los elementos relacionados con la autenticación de usuarios.
+El módulo `auth/` contiene actualmente los elementos relacionados con la autenticación de usuarios, incluyendo el inicio de sesión, el cierre de sesión y el cambio de contraseña.
 
 Los demás módulos se incorporarán progresivamente conforme se desarrollen los requerimientos del sistema.
 
@@ -143,7 +145,7 @@ Contiene los almacenes globales de estado administrados mediante Pinia.
 
 Se utiliza para gestionar información que necesita compartirse entre diferentes componentes o módulos, evitando centralizar innecesariamente todo el estado de la aplicación.
 
-Actualmente, el almacén de autenticación administra la información del usuario autenticado y las operaciones relacionadas con el inicio y cierre de sesión, así como la recuperación de la sesión.
+Actualmente, el almacén de autenticación administra la información del usuario autenticado y las operaciones relacionadas con el inicio y cierre de sesión, la recuperación de la sesión y el cambio de contraseña.
 
 ### `types/`
 
@@ -235,10 +237,11 @@ Las pruebas se encuentran fuera del directorio `src/`, ya que no forman parte de
 
 Su estructura se organiza por funcionalidades:
 
-| Directorio | Responsabilidad |
+| Directorio o archivo | Responsabilidad |
 |---|---|
-| `tests/e2e/auth/` | Contiene las pruebas relacionadas con la autenticación, como el inicio de sesión y sus validaciones. |
+| `tests/e2e/auth/` | Contiene las pruebas relacionadas con la autenticación, incluyendo el inicio de sesión, sus validaciones y el cambio de contraseña. |
 | `tests/e2e/session/` | Contiene las pruebas relacionadas con la gestión y recuperación de la sesión del usuario. |
+| `tests/e2e/auth.setup.ts` | Prepara los estados de autenticación que utilizan las pruebas que requieren una sesión iniciada. |
 
 Los archivos de prueba utilizan la extensión `.spec.ts` y agrupan los escenarios correspondientes a cada funcionalidad.
 
@@ -250,7 +253,20 @@ El archivo `playwright.config.ts`, ubicado en la raíz del proyecto, centraliza 
 - Navegador utilizado para la ejecución.
 - URL base de la aplicación.
 - Configuración del servidor de desarrollo.
+- Proyectos y dependencias de ejecución.
 - Generación de informes de resultados.
+
+La configuración utiliza proyectos independientes para preparar las sesiones de autenticación y ejecutar posteriormente las pruebas en Chromium. El proyecto de pruebas depende de la finalización del proceso de preparación.
+
+### Preparación de sesiones
+
+El archivo `auth.setup.ts` realiza el inicio de sesión con las credenciales de prueba y genera estados de autenticación mediante `storageState`.
+
+Estos estados se almacenan en archivos JSON dentro de `playwright/.auth/` y permiten que las pruebas que requieren autenticación comiencen con una sesión previamente establecida, evitando repetir el proceso de inicio de sesión.
+
+Se utilizan estados independientes en los escenarios que invalidan sesiones durante su ejecución, como las pruebas de cierre de sesión.
+
+Los archivos generados dentro de `playwright/.auth/` no forman parte del control de versiones, ya que contienen información sensible de autenticación.
 
 Las variables de entorno utilizadas durante las pruebas se mantienen separadas de las variables de desarrollo, evitando mezclar las configuraciones de ambos entornos.
 

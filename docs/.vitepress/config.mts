@@ -25,6 +25,7 @@ export default defineConfig({
             { text: "Instalación", link: "/guide/installation" },
             { text: "Arquitectura", link: "/guide/architecture" },
             { text: "Convenciones", link: "/guide/conventions" },
+            { text: "Pruebas E2E", link: "/guide/testing" },
           ],
         },
       ],

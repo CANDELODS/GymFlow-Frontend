@@ -80,7 +80,9 @@ El proyecto utiliza las siguientes tecnologías y herramientas:
 
 El desarrollo del Frontend se realiza de manera progresiva, siguiendo los módulos y requisitos establecidos en la especificación del software.
 
-Actualmente se encuentra implementada la base de la aplicación y el módulo de autenticación, incluyendo el inicio y cierre de sesión, la recuperación de la sesión autenticada y el control de acceso a las rutas según el rol del usuario.
+Actualmente se encuentra implementada la base de la aplicación y el módulo de autenticación, que incluye el inicio y cierre de sesión, el cambio de contraseña, la recuperación de la sesión autenticada y el control de acceso a las rutas según el rol del usuario.
+
+También se encuentra configurada una estrategia de pruebas automatizadas de extremo a extremo (E2E) mediante Playwright, orientada a verificar los flujos de autenticación, gestión de sesión y validaciones del cambio de contraseña.
 
 Los demás módulos funcionales se incorporarán progresivamente.
 
