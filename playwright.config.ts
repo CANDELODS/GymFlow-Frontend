@@ -23,8 +23,8 @@ export default defineConfig({
   // Reintenta las pruebas fallidas en CI.
   retries: process.env.CI ? 2 : 0,
 
-  // Utiliza un único worker en CI.
-  workers: process.env.CI ? 1 : undefined,
+  // Utiliza un único worker para evitar solicitudes simultáneas.
+  workers: 1,
 
   // Genera un informe HTML.
   reporter: "html",
@@ -37,11 +37,19 @@ export default defineConfig({
     trace: "on-first-retry",
   },
 
-  // Navegador que utilizaremos inicialmente.
+  // Proyectos que utilizaremos para ejecutar las pruebas.
   projects: [
     {
+      // Este proyecto prepara el estado autenticado.
+      name: "setup",
+      testMatch: /.*\.setup\.ts/,
+    },
+    {
+      // Este proyecto ejecuta las pruebas en Chromium.
       name: "chromium",
       use: { ...devices["Desktop Chrome"] },
+      dependencies: ["setup"],
+      testIgnore: /.*\.setup\.ts/,
     },
   ],
 
@@ -49,7 +57,7 @@ export default defineConfig({
   webServer: {
     command: "npm run serve",
     url: baseURL,
-    reuseExistingServer: !process.env.CI, // Si ya se está ejecutando, se usa ese servidor.
+    reuseExistingServer: !process.env.CI,
     timeout: 120_000,
   },
 });

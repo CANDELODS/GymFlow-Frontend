@@ -88,9 +88,7 @@ test.describe("Inicio de sesión", () => {
       page.getByText("El nombre de usuario es obligatorio.")
     ).toBeVisible();
 
-    await expect(
-      page.getByText("La contraseña es obligatoria.")
-    ).toBeVisible();
+    await expect(page.getByText("La contraseña es obligatoria.")).toBeVisible();
 
     // Verificamos que el backend no recibió ninguna petición de login.
     expect(loginRequests).toBe(0);
@@ -127,9 +125,7 @@ test.describe("Inicio de sesión", () => {
     await page.getByRole("button", { name: "Iniciar sesión" }).click();
 
     // El formulario debe indicar que la contraseña es obligatoria.
-    await expect(
-      page.getByText("La contraseña es obligatoria.")
-    ).toBeVisible();
+    await expect(page.getByText("La contraseña es obligatoria.")).toBeVisible();
 
     // El campo de usuario no debe mostrar errores.
     await expect(
@@ -278,19 +274,13 @@ test.describe("Inicio de sesión", () => {
     await expect(page).toHaveURL(/\/admin$/);
 
     // Verificamos que se muestre la vista Resumen.
-    await expect(
-      page.getByRole("heading", { name: "Resumen" })
-    ).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Resumen" })).toBeVisible();
 
     // Comprobamos que se identifique correctamente al usuario.
-    await expect(
-      page.getByText(ownerUsername!, { exact: true })
-    ).toBeVisible();
+    await expect(page.getByText(ownerUsername!, { exact: true })).toBeVisible();
 
     // Verificamos que el rol mostrado corresponda al dueño.
-    await expect(
-      page.getByText("Dueño", { exact: true })
-    ).toBeVisible();
+    await expect(page.getByText("Dueño", { exact: true })).toBeVisible();
   });
 
   // ----------------------------------------------------------
@@ -314,9 +304,7 @@ test.describe("Inicio de sesión", () => {
     await expect(page).toHaveURL(/\/admin$/);
 
     // Verificamos que se muestre la vista Resumen.
-    await expect(
-      page.getByRole("heading", { name: "Resumen" })
-    ).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Resumen" })).toBeVisible();
 
     // Comprobamos que se identifique correctamente al usuario.
     await expect(
@@ -324,8 +312,6 @@ test.describe("Inicio de sesión", () => {
     ).toBeVisible();
 
     // Verificamos que el rol mostrado corresponda al empleado.
-    await expect(
-      page.getByText("Empleado", { exact: true })
-    ).toBeVisible();
+    await expect(page.getByText("Empleado", { exact: true })).toBeVisible();
   });
 });
