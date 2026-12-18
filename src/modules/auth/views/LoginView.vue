@@ -7,6 +7,12 @@
         <p class="login-card__tagline">Tu gimnasio, mejor organizado.</p>
       </header>
 
+      <!-- Mensaje de éxito después de cambiar la contraseña -->
+      <Transition name="notification">
+        <p v-if="successMessage" class="login-card__success" role="status">
+          {{ successMessage }}
+        </p>
+      </Transition>
       <!-- Bindeamos las variables y ejecutamos handleLogin cuando recibamos el evento "submit" -->
       <LoginForm
         :is-loading="authStore.isLoading"
@@ -18,7 +24,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
+import { onMounted, onUnmounted, ref } from "vue";
 import { isAxiosError } from "axios";
 import { useRoute, useRouter } from "vue-router";
 
@@ -39,6 +45,27 @@ const router = useRouter();
 
 // Mensaje de error
 const errorMessage = ref("");
+
+// Mensaje de éxito después de cambiar la contraseña.
+const successMessage = ref(
+  route.query.passwordChanged === "true"
+    ? "Tu contraseña se actualizó correctamente. Inicia sesión con tu nueva contraseña."
+    : ""
+);
+
+let successMessageTimeout: ReturnType<typeof setTimeout>;
+
+onMounted(() => {
+  if (successMessage.value) {
+    successMessageTimeout = setTimeout(() => {
+      successMessage.value = "";
+    }, 7000);
+  }
+});
+// Limpiamos el temporizador si el componente se destruye antes de que termine la espera
+onUnmounted(() => {
+  clearTimeout(successMessageTimeout);
+});
 
 // Inicio de sesión
 async function handleLogin(credentials: LoginCredentials): Promise<void> {

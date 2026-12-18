@@ -272,3 +272,34 @@
     font-size: 1.3rem;
     line-height: 1.4;
 }
+
+// ============================================
+// MENSAJE DE ÉXITO
+// ============================================
+
+.login-card__success {
+    padding: v.$spacing-sm v.$spacing-md;
+    margin: 1.5rem; 
+
+    color: v.$color-success;
+    background-color: v.$color-success-light;
+    border-radius: v.$radius-sm;
+
+    font-size: 1.3rem;
+    line-height: 1.5;
+}
+
+// ============================================
+// TRANSICIÓN DE NOTIFICACIONES
+// ============================================
+
+.notification-enter-active,
+.notification-leave-active {
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.notification-enter-from,
+.notification-leave-to {
+    opacity: 0;
+    transform: translateY(-0.8rem);
+}

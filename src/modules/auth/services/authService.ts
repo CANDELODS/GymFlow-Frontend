@@ -4,6 +4,8 @@ import api from "@/services/api";
 import type {
   AuthenticatedUser,
   LoginCredentials,
+  ChangePasswordData,
+  ChangePasswordResponse,
 } from "@/modules/auth/types/auth";
 
 const authService = {
@@ -25,6 +27,19 @@ const authService = {
 
   async logout(): Promise<void> {
     await api.post("/logout");
+  },
+
+  /**
+   * Cambia la contraseña del usuario administrativo autenticado.
+   */
+  async changePassword(
+    passwordData: ChangePasswordData
+  ): Promise<ChangePasswordResponse> {
+    const { data } = await api.put<ChangePasswordResponse>(
+      "/api/usuario/contrasena",
+      passwordData
+    );
+    return data;
   },
 };
 

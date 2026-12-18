@@ -27,6 +27,16 @@
 
       <!-- Menú desplegable -->
       <div v-if="isMenuOpen" class="admin-header__dropdown">
+        <!-- Cambiar Contraseña -->
+        <button
+          type="button"
+          class="admin-header__dropdown-item"
+          @click="handleChangePassword"
+        >
+          <KeyRound class="admin-header__dropdown-icon" />
+          <span>Cambiar contraseña</span>
+        </button>
+        <!-- Cerrar sesión -->
         <button
           type="button"
           class="admin-header__dropdown-item"
@@ -41,8 +51,9 @@
 </template>
 
 <script setup lang="ts">
+import { useRouter } from "vue-router";
 import { computed, defineEmits, defineProps, ref } from "vue";
-import { ChevronDown, LogOut } from "lucide-vue-next";
+import { ChevronDown, LogOut, KeyRound } from "lucide-vue-next";
 import type { UserRole } from "@/modules/auth/types/auth";
 
 const props = defineProps<{
@@ -55,11 +66,18 @@ const emit = defineEmits<{
   logout: [];
 }>();
 
+const router = useRouter();
+
 const isMenuOpen = ref(false);
 
 const roleLabel = computed(() =>
   props.userRole === "dueno" ? "Dueño" : "Empleado"
 );
+
+function handleChangePassword(): void {
+  isMenuOpen.value = false;
+  router.push({ name: "change-password" });
+}
 
 function handleLogout(): void {
   isMenuOpen.value = false;

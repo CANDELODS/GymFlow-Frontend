@@ -3,6 +3,7 @@ import type { RouteRecordRaw } from "vue-router";
 
 import LoginView from "@/modules/auth/views/LoginView.vue";
 import AdminLayout from "@/layouts/AdminLayout.vue";
+import ChangePasswordView from "@/modules/auth/views/ChangePasswordView.vue";
 
 import { useAuthStore } from "@/stores/auth";
 
@@ -26,6 +27,13 @@ const routes: Array<RouteRecordRaw> = [
     meta: {
       requiresAuth: true,
     },
+    children: [
+      {
+        path: "cambiar-contrasena",
+        name: "change-password",
+        component: ChangePasswordView,
+      },
+    ],
   },
 ];
 

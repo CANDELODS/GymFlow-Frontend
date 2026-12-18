@@ -26,6 +26,22 @@ export interface LoginCredentials {
 }
 
 /**
+ * Datos necesarios para cambiar la contraseña de un usuario administrativo.
+ */
+export interface ChangePasswordData {
+  contrasena_actual: string;
+  contrasena_nueva: string;
+  contrasena_nueva_confirmacion: string;
+}
+
+/**
+ * Respuesta exitosa del backend al cambiar la contraseña.
+ */
+export interface ChangePasswordResponse {
+  mensaje: string;
+}
+
+/**
  * Estructura de los errores de validación devueltos por Laravel.
  * Record nos permite definir objetos cuyas propiedades siguen un patrón Record(Clave, Valor)
  */
