@@ -5,22 +5,21 @@ import { test, expect } from "@playwright/test";
 // ============================================================
 
 // Obtenemos las credenciales desde las variables de entorno.
+function getRequiredEnv(name: string): string {
+  const value = process.env[name];
 
-const ownerUsername = process.env.E2E_OWNER_USERNAME;
-const ownerPassword = process.env.E2E_OWNER_PASSWORD;
+  if (!value) {
+    throw new Error(`Falta configurar la variable de entorno ${name}`);
+  }
 
-const employeeUsername = process.env.E2E_EMPLOYEE_USERNAME;
-const employeePassword = process.env.E2E_EMPLOYEE_PASSWORD;
+  return value;
+}
 
-// Antes de ejecutar las pruebas que necesitan autenticación,
-// comprobamos que las credenciales estén configuradas.
-test.beforeAll(() => {
-  expect(ownerUsername, "Falta E2E_OWNER_USERNAME").toBeTruthy();
-  expect(ownerPassword, "Falta E2E_OWNER_PASSWORD").toBeTruthy();
+const ownerUsername = getRequiredEnv("E2E_OWNER_USERNAME");
+const ownerPassword = getRequiredEnv("E2E_OWNER_PASSWORD");
 
-  expect(employeeUsername, "Falta E2E_EMPLOYEE_USERNAME").toBeTruthy();
-  expect(employeePassword, "Falta E2E_EMPLOYEE_PASSWORD").toBeTruthy();
-});
+const employeeUsername = getRequiredEnv("E2E_EMPLOYEE_USERNAME");
+const employeePassword = getRequiredEnv("E2E_EMPLOYEE_PASSWORD");
 
 // ============================================================
 // PRUEBAS DE INICIO DE SESIÓN
@@ -261,11 +260,9 @@ test.describe("Inicio de sesión", () => {
     await page.goto("/login");
 
     // Introducimos las credenciales del dueño.
-    await page.getByLabel("Usuario").fill(ownerUsername!);
+    await page.getByLabel("Usuario").fill(ownerUsername);
 
-    await page
-      .getByRole("textbox", { name: "Contraseña" })
-      .fill(ownerPassword!);
+    await page.getByRole("textbox", { name: "Contraseña" }).fill(ownerPassword);
 
     // Enviamos el formulario.
     await page.getByRole("button", { name: "Iniciar sesión" }).click();
@@ -277,7 +274,7 @@ test.describe("Inicio de sesión", () => {
     await expect(page.getByRole("heading", { name: "Resumen" })).toBeVisible();
 
     // Comprobamos que se identifique correctamente al usuario.
-    await expect(page.getByText(ownerUsername!, { exact: true })).toBeVisible();
+    await expect(page.getByText(ownerUsername, { exact: true })).toBeVisible();
 
     // Verificamos que el rol mostrado corresponda al dueño.
     await expect(page.getByText("Dueño", { exact: true })).toBeVisible();
@@ -291,11 +288,11 @@ test.describe("Inicio de sesión", () => {
     await page.goto("/login");
 
     // Introducimos las credenciales del empleado.
-    await page.getByLabel("Usuario").fill(employeeUsername!);
+    await page.getByLabel("Usuario").fill(employeeUsername);
 
     await page
       .getByRole("textbox", { name: "Contraseña" })
-      .fill(employeePassword!);
+      .fill(employeePassword);
 
     // Enviamos el formulario.
     await page.getByRole("button", { name: "Iniciar sesión" }).click();
@@ -308,7 +305,7 @@ test.describe("Inicio de sesión", () => {
 
     // Comprobamos que se identifique correctamente al usuario.
     await expect(
-      page.getByText(employeeUsername!, { exact: true })
+      page.getByText(employeeUsername, { exact: true })
     ).toBeVisible();
 
     // Verificamos que el rol mostrado corresponda al empleado.

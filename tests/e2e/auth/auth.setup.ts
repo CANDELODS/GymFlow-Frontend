@@ -5,8 +5,18 @@ import { test, expect, Browser } from "@playwright/test";
 // ============================================================
 
 // Obtenemos las credenciales desde las variables de entorno.
-const ownerUsername = process.env.E2E_OWNER_USERNAME;
-const ownerPassword = process.env.E2E_OWNER_PASSWORD;
+function getRequiredEnv(name: string): string {
+  const value = process.env[name];
+
+  if (!value) {
+    throw new Error(`Falta configurar la variable de entorno ${name}`);
+  }
+
+  return value;
+}
+
+const ownerUsername = getRequiredEnv("E2E_OWNER_USERNAME");
+const ownerPassword = getRequiredEnv("E2E_OWNER_PASSWORD");
 
 // Definimos los archivos donde guardaremos cada sesión.
 const authFiles = [
@@ -38,11 +48,11 @@ async function createAuthenticatedState(
     await page.goto("/login");
 
     // Completamos las credenciales del dueño.
-    await page.getByLabel("Usuario").fill(ownerUsername!);
+    await page.getByLabel("Usuario").fill(ownerUsername);
 
     await page
       .getByRole("textbox", { name: "Contraseña", exact: true })
-      .fill(ownerPassword!);
+      .fill(ownerPassword);
 
     // Iniciamos sesión.
     await page.getByRole("button", { name: "Iniciar sesión" }).click();
@@ -65,10 +75,6 @@ async function createAuthenticatedState(
 test("Preparación de las sesiones autenticadas del dueño", async ({
   browser,
 }) => {
-  // Verificamos que las credenciales estén configuradas.
-  expect(ownerUsername, "Falta E2E_OWNER_USERNAME").toBeTruthy();
-  expect(ownerPassword, "Falta E2E_OWNER_PASSWORD").toBeTruthy();
-
   // Generamos tres sesiones independientes.
   // Cada una tendrá su propio identificador de sesión en Laravel.
   for (const authFile of authFiles) {
