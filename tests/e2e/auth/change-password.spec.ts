@@ -39,7 +39,10 @@ async function accederAlCambioDeContrasena(
 
   // Verificamos que se haya cargado correctamente.
   await expect(
-    page.getByRole("heading", { name: "Cambiar contraseña" })
+    page.getByRole("heading", {
+      name: "Cambiar contraseña",
+      level: 2,
+    })
   ).toBeVisible();
 }
 
