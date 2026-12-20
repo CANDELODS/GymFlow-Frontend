@@ -35,6 +35,7 @@ export default defineConfig({
           text: "Módulos funcionales",
           items: [
             { text: "Autenticación", link: "/modules/authentication" },
+            { text: "Usuarios administrativos", link: "/modules/admin-users" },
           ],
         },
       ],

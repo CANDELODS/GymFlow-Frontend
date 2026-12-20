@@ -26,12 +26,19 @@ gymflow-frontend/
 │   ├── layouts/
 │   │   └── AdminLayout.vue
 │   ├── modules/
-│   │   └── auth/
+│   │   ├── auth/
+│   │   │   ├── components/
+│   │   │   ├── composables/
+│   │   │   ├── services/
+│   │   │   ├── types/
+│   │   │   └── views/
+│   │   └── admin-users/
 │   │       ├── components/
 │   │       ├── composables/
 │   │       ├── services/
 │   │       ├── types/
 │   │       └── views/
+│   │           
 │   ├── router/
 │   ├── scss/
 │   │   ├── base/
@@ -46,6 +53,8 @@ gymflow-frontend/
 │   └── main.ts
 ├── tests/
 │   └── e2e/
+│       ├── admin-users/
+│       │   └── register-admin-user.spec.ts
 │       ├── auth/
 │       │   ├── login.spec.ts
 │       │   └── change-password.spec.ts
@@ -108,9 +117,13 @@ La estructura interna de los módulos puede incluir:
 | `types/` | Interfaces y tipos de TypeScript específicos del módulo. |
 | `views/` | Vistas asociadas a las rutas de la funcionalidad. |
 
-El módulo `auth/` contiene actualmente los elementos relacionados con la autenticación de usuarios, incluyendo el inicio de sesión, el cierre de sesión y el cambio de contraseña.
+El módulo `auth/` contiene los elementos relacionados con la autenticación de usuarios, incluyendo el inicio de sesión, el cierre de sesión y el cambio de contraseña.
 
-Los demás módulos se incorporarán progresivamente conforme se desarrollen los requerimientos del sistema.
+El módulo `admin-users/` agrupa los elementos relacionados con la gestión de usuarios administrativos. Actualmente implementa el registro de nuevas cuentas, incluyendo la validación de los datos del formulario y la comunicación con el backend.
+
+La vista `AdminUsersView.vue` coordina el proceso de registro mediante el componente `AdminUserRegistrationModal.vue`, mientras que `useAdminUserValidation.ts` concentra las validaciones del formulario y `adminUserService.ts` gestiona la comunicación con el endpoint correspondiente del backend.
+
+El acceso a este módulo está restringido al rol Dueño, tanto mediante las opciones de navegación como mediante las restricciones de las rutas.
 
 ### `router/`
 
@@ -241,6 +254,7 @@ Su estructura se organiza por funcionalidades:
 |---|---|
 | `tests/e2e/auth/` | Contiene las pruebas relacionadas con la autenticación, incluyendo el inicio de sesión, sus validaciones y el cambio de contraseña. |
 | `tests/e2e/session/` | Contiene las pruebas relacionadas con la gestión y recuperación de la sesión del usuario. |
+| `tests/e2e/admin-users/` | Contiene las pruebas relacionadas con el registro de usuarios administrativos, sus validaciones y las restricciones de acceso según el rol. |
 | `tests/e2e/auth.setup.ts` | Prepara los estados de autenticación que utilizan las pruebas que requieren una sesión iniciada. |
 
 Los archivos de prueba utilizan la extensión `.spec.ts` y agrupan los escenarios correspondientes a cada funcionalidad.

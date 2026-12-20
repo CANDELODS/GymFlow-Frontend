@@ -6,7 +6,7 @@ GymFlow Frontend utiliza **Playwright Test** para implementar pruebas automatiza
 
 Estas pruebas permiten verificar el comportamiento de la aplicación desde la perspectiva del usuario, interactuando con la interfaz mediante un navegador y comprobando la comunicación con el backend.
 
-La estrategia actual se centra en validar los flujos de autenticación, la gestión de sesiones y las validaciones del cambio de contraseña.
+La estrategia actual se centra en verificar los flujos de autenticación, la gestión de sesiones, el cambio de contraseña y el registro de usuarios administrativos, incluyendo las validaciones de sus formularios y las restricciones de acceso según el rol del usuario.
 
 ## 2. Objetivos
 
@@ -42,6 +42,8 @@ La estructura actual es la siguiente:
 ```text
 tests/
 └── e2e/
+    ├── admin-users/
+    │   └── register-admin-user.spec.ts
     ├── auth/
     │   ├── auth.setup.ts
     │   ├── change-password.spec.ts
@@ -161,7 +163,7 @@ Cuando un escenario cierra sesión, Laravel invalida la sesión correspondiente.
 
 ## 7. Cobertura actual
 
-La implementación actual cuenta con **22 escenarios automatizados**, distribuidos en tres grupos funcionales.
+La suite automatizada cuenta actualmente con **41 escenarios de prueba**, distribuidos en cuatro grupos funcionales.
 
 ### 7.1. Inicio de sesión (AUTH)
 
@@ -180,7 +182,7 @@ Contiene ocho escenarios identificados mediante el prefijo `AUTH`.
 | AUTH-07 | Inicio de sesión como dueño. |
 | AUTH-08 | Inicio de sesión como empleado. |
 
-Estos escenarios verifican tanto las validaciones del formulario como el comportamiento de autenticación y la identificación del rol correspondiente.
+Estos escenarios verifican las validaciones del formulario, el comportamiento de autenticación y la identificación del rol correspondiente.
 
 ### 7.2. Gestión de sesión (SES)
 
@@ -217,6 +219,42 @@ Estos escenarios se concentran en las validaciones del formulario de cambio de c
 
 Las pruebas verifican que el formulario impida continuar cuando los datos no cumplen las condiciones establecidas.
 
+### 7.4. Usuarios administrativos (AU)
+
+Archivo: `tests/e2e/admin-users/register-admin-user.spec.ts`
+
+Contiene diecinueve escenarios identificados mediante el prefijo `AU`.
+
+Estos escenarios verifican el proceso de registro de usuarios administrativos, las validaciones del formulario y las restricciones de acceso del módulo.
+
+| Código | Escenario |
+|---|---|
+| AU-01 a AU-11 | Acceso al módulo, apertura del formulario, campos obligatorios, validaciones de usuario y contraseña, confirmación, registro exitoso y rechazo de usuarios duplicados. |
+| AU-12 | Cancelación del registro mediante el botón correspondiente. |
+| AU-13 | Cierre del modal de registro. |
+| AU-14 | Mostrar y ocultar la contraseña. |
+| AU-15 | Selección del rol del usuario administrativo. |
+| AU-16 | Selección del estado inicial de la cuenta. |
+| AU-17 | Registro de un usuario con rol Dueño y estado Inactivo, y rechazo de su inicio de sesión. |
+| AU-18 | Validación de la longitud máxima de la contraseña. |
+| AU-19 | Restricción de acceso al módulo de usuarios administrativos para usuarios con rol Empleado. |
+
+Estos escenarios comprueban que el registro se realice de acuerdo con las reglas establecidas, que los usuarios inactivos no puedan autenticarse y que el acceso al módulo esté limitado al rol Dueño, incluso cuando se intenta acceder mediante la URL directa.
+
+### 7.5. Resumen de cobertura
+
+La distribución actual de los escenarios automatizados es la siguiente:
+
+| Grupo funcional | Cantidad de escenarios |
+|---|---:|
+| Inicio de sesión (AUTH) | 8 |
+| Gestión de sesión (SES) | 6 |
+| Cambio de contraseña (CP) | 8 |
+| Usuarios administrativos (AU) | 19 |
+| **Total** | **41** |
+
+La cobertura se ampliará progresivamente conforme se implementen los demás módulos funcionales de GymFlow.
+
 ## 8. Ejecución de las pruebas
 
 Las pruebas se ejecutan desde la raíz del proyecto mediante los comandos de Playwright.
@@ -241,6 +279,18 @@ Para ejecutar las pruebas de cambio de contraseña:
 
 ```bash
 npx playwright test tests/e2e/auth/change-password.spec.ts
+```
+
+Para ejecutar las pruebas de registro de usuarios administrativos:
+
+```bash
+npx playwright test tests/e2e/admin-users/register-admin-user.spec.ts
+```
+
+También es posible ejecutar un escenario específico utilizando su identificador. Por ejemplo, para AU-17:
+
+```bash
+npx playwright test tests/e2e/admin-users/register-admin-user.spec.ts -g "AU-17"
 ```
 
 Para ejecutar las pruebas de sesión:
