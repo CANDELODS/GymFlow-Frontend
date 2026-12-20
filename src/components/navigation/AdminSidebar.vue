@@ -51,10 +51,14 @@
 
         <ul class="admin-sidebar__list">
           <li>
-            <span class="admin-sidebar__link admin-sidebar__link--disabled">
+            <RouterLink
+              :to="{ name: 'admin-users' }"
+              class="admin-sidebar__link"
+              active-class="admin-sidebar__link--active"
+            >
               <ShieldCheck class="admin-sidebar__icon" />
               <span>Usuarios administrativos</span>
-            </span>
+            </RouterLink>
           </li>
         </ul>
       </div>

@@ -7,7 +7,7 @@
     <div class="admin-layout__content">
       <!-- Encabezado -->
       <AdminHeader
-        page-title="Resumen"
+        :page-title="pageTitle"
         :username="authStore.user?.usuario ?? ''"
         :user-role="authStore.user?.rol ?? 'empleado'"
         @logout="handleLogout"
@@ -23,7 +23,7 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { useRouter } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 
 import { useAuthStore } from "@/stores/auth";
 
@@ -32,6 +32,19 @@ import AdminHeader from "@/components/navigation/AdminHeader.vue";
 
 const authStore = useAuthStore();
 const router = useRouter();
+
+const route = useRoute();
+
+const pageTitle = computed(() => {
+  switch (route.name) {
+    case "admin-users":
+      return "Usuarios administrativos";
+    case "change-password":
+      return "Cambiar contraseña";
+    default:
+      return "Resumen";
+  }
+});
 
 const isDueno = computed(() => authStore.user?.rol === "dueno");
 

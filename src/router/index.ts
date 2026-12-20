@@ -4,6 +4,7 @@ import type { RouteRecordRaw } from "vue-router";
 import LoginView from "@/modules/auth/views/LoginView.vue";
 import AdminLayout from "@/layouts/AdminLayout.vue";
 import ChangePasswordView from "@/modules/auth/views/ChangePasswordView.vue";
+import AdminUsersView from "@/modules/admin-users/views/AdminUsersView.vue";
 
 import { useAuthStore } from "@/stores/auth";
 
@@ -32,6 +33,14 @@ const routes: Array<RouteRecordRaw> = [
         path: "cambiar-contrasena",
         name: "change-password",
         component: ChangePasswordView,
+      },
+      {
+        path: "usuarios",
+        name: "admin-users",
+        component: AdminUsersView,
+        meta: {
+          roles: ["dueno"],
+        },
       },
     ],
   },
