@@ -1,0 +1,361 @@
+@use '../../base/variables' as v;
+@use '../../base/mixins' as m;
+
+// ============================================
+// CONTENEDOR DE LA TABLA
+// ============================================
+
+.admin-users-table {
+    width: 100%;
+    margin-top: v.$spacing-lg;
+
+    background-color: v.$color-surface;
+    border: 1px solid v.$color-border;
+    border-radius: v.$radius-lg;
+
+    overflow: hidden;
+
+    @include m.shadow(sm);
+}
+
+// ============================================
+// CONTENEDOR CON DESPLAZAMIENTO HORIZONTAL
+// ============================================
+
+.admin-users-table__container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+// ============================================
+// TABLA
+// ============================================
+
+.admin-users-table__table {
+    width: 100%;
+    min-width: 72rem;
+
+    border-collapse: collapse;
+    text-align: left;
+
+    th,
+    td {
+        padding: v.$spacing-md v.$spacing-lg;
+        vertical-align: middle;
+    }
+
+    th {
+        color: v.$color-text-secondary;
+        background-color: v.$color-background;
+
+        font-size: 1.2rem;
+        font-weight: v.$font-weight-semibold;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+
+        border-bottom: 1px solid v.$color-border;
+        transition: background-color 0.2s ease;
+
+        &:hover {
+            background-color: darken(v.$color-background, 3%);
+        }
+    }
+
+    td {
+        color: v.$color-text-primary;
+        font-size: 1.4rem;
+    }
+
+    th:nth-child(1),
+    td:nth-child(1) {
+        width: 40%;
+    }
+
+    th:nth-child(2),
+    td:nth-child(2) {
+        width: 15%;
+    }
+
+    th:nth-child(3),
+    td:nth-child(3) {
+        width: 20%;
+    }
+
+    th:nth-child(4),
+    td:nth-child(4) {
+        width: 25%;
+    }
+}
+
+// ============================================
+// FILAS
+// ============================================
+
+.admin-users-table__table tbody tr {
+    background-color: v.$color-surface;
+
+    transition: background-color 0.2s ease;
+
+    &:hover {
+        background-color: v.$color-background;
+    }
+
+    &:not(:last-child) {
+        border-bottom: 1px solid v.$color-border;
+    }
+}
+
+.admin-users-table__table tbody tr.admin-users-table__row--inactive {
+    background-color: rgba(123, 135, 152, 0.06);
+
+    &:hover {
+        background-color: rgba(123, 135, 152, 0.12);
+    }
+}
+
+// ============================================
+// INFORMACIÓN DEL USUARIO
+// ============================================
+
+.admin-users-table__username {
+    font-weight: v.$font-weight-medium;
+    overflow-wrap: anywhere;
+}
+
+// ============================================
+// ETIQUETAS DE ROL Y ESTADO
+// ============================================
+
+.admin-users-table__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0.5rem 1.2rem;
+
+    border: 1px solid transparent;
+    border-radius: v.$radius-full;
+
+    font-size: 1.2rem;
+    font-weight: v.$font-weight-medium;
+    white-space: nowrap;
+}
+
+// Roles
+
+.admin-users-table__badge--owner {
+    color: v.$color-primary-dark;
+    background-color: v.$color-primary-light;
+    border-color: v.$color-primary;
+}
+
+.admin-users-table__badge--employee {
+    color: v.$color-secondary;
+    background-color: v.$color-background;
+    border-color: v.$color-border;
+}
+
+// Estados
+
+.admin-users-table__badge--active {
+    color: v.$color-success;
+    background-color: v.$color-success-light;
+    border-color: v.$color-success;
+}
+
+.admin-users-table__badge--inactive {
+    color: v.$color-text-secondary;
+    background-color: v.$color-background;
+    border-color: v.$color-border;
+}
+
+// ============================================
+// ACCIONES
+// ============================================
+
+.admin-users-table__actions {
+    display: flex;
+    align-items: center;
+    gap: v.$spacing-md;
+
+    white-space: nowrap;
+}
+
+.admin-users-table__edit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 3.6rem;
+    padding: v.$spacing-xs v.$spacing-md;
+
+    color: v.$color-primary;
+    background-color: transparent;
+    border: 1px solid v.$color-primary;
+    border-radius: v.$radius-sm;
+
+    font-size: 1.3rem;
+    font-weight: v.$font-weight-medium;
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease,
+        opacity 0.2s ease;
+
+    &:hover:not(:disabled) {
+        color: v.$color-surface;
+        background-color: v.$color-primary;
+    }
+
+    &:focus-visible {
+        @include m.focus-ring;
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+}
+
+// ============================================
+// INTERRUPTOR DE ESTADO
+// ============================================
+
+.admin-users-table__toggle {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    flex-shrink: 0;
+    width: 4.2rem;
+    height: 2.4rem;
+    padding: 0.3rem;
+
+    background-color: v.$color-text-secondary;
+    border: none;
+    border-radius: 2rem;
+
+    cursor: not-allowed;
+
+    transition: background-color 0.2s ease;
+
+    &:focus-visible {
+        @include m.focus-ring;
+    }
+
+    &:disabled {
+        opacity: 0.75;
+    }
+}
+
+.admin-users-table__toggle-indicator {
+    width: 1.8rem;
+    height: 1.8rem;
+
+    background-color: v.$color-surface;
+    border-radius: 50%;
+
+    transition: transform 0.2s ease;
+}
+
+.admin-users-table__toggle-indicator--active {
+    transform: translateX(1.8rem);
+}
+
+.admin-users-table__toggle:has(
+    .admin-users-table__toggle-indicator--active
+) {
+    background-color: v.$color-success;
+}
+
+// ============================================
+// ESTADOS DE CARGA Y TABLA VACÍA
+// ============================================
+
+.admin-users-table__message {
+    padding: v.$spacing-xl !important;
+
+    color: v.$color-text-secondary !important;
+    font-size: 1.4rem !important;
+    text-align: center;
+}
+
+// ============================================
+// PAGINACIÓN
+// ============================================
+
+.admin-users-table__pagination {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: v.$spacing-md;
+
+    padding: v.$spacing-md v.$spacing-lg;
+
+    border-top: 1px solid v.$color-border;
+
+    @include m.media-phone {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+
+.admin-users-table__pagination-info {
+    color: v.$color-text-secondary;
+    font-size: 1.2rem;
+    text-align: center;
+}
+
+.admin-users-table__pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: v.$spacing-sm;
+}
+
+.admin-users-table__page-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 3.6rem;
+    min-height: 3.6rem;
+    padding: v.$spacing-xs v.$spacing-sm;
+
+    color: v.$color-text-primary;
+    background-color: v.$color-surface;
+    border: 1px solid v.$color-border;
+    border-radius: v.$radius-sm;
+
+    font-size: 1.3rem;
+
+    cursor: pointer;
+
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+
+    &:hover:not(:disabled) {
+        color: v.$color-primary;
+        border-color: v.$color-primary;
+    }
+
+    &:focus-visible {
+        @include m.focus-ring;
+    }
+
+    &:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+    }
+}
+
+.admin-users-table__page-current {
+    color: v.$color-text-primary;
+    font-size: 1.3rem;
+    font-weight: v.$font-weight-medium;
+    white-space: nowrap;
+}

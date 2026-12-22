@@ -1,5 +1,10 @@
 import api from "@/services/api";
-import type { AdminUser, RegisterAdminUserData } from "../types/adminUser";
+import type {
+  AdminUser,
+  AdminUsersFilters,
+  AdminUsersResponse,
+  RegisterAdminUserData,
+} from "../types/adminUser";
 
 /**
  * Servicio para gestionar usuarios administrativos.
@@ -14,6 +19,19 @@ export const adminUserService = {
       data
     );
 
+    return response.data;
+  },
+
+  /**
+   * Consulta los usuarios administrativos registrados.
+   */
+  async getAll(filters: AdminUsersFilters = {}): Promise<AdminUsersResponse> {
+    const response = await api.get<AdminUsersResponse>(
+      "/api/usuarios-administrativos",
+      {
+        params: filters,
+      }
+    );
     return response.data;
   },
 };

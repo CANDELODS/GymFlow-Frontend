@@ -23,3 +23,31 @@ export interface AdminUser {
   rol: AdminUserRole;
   activo: boolean;
 }
+
+/**
+ * Parámetros disponibles para consultar usuarios administrativos.
+ */
+export interface AdminUsersFilters {
+  usuario?: string;
+  page?: number;
+}
+
+/**
+ * Metadatos de paginación de usuarios administrativos.
+ */
+export interface AdminUsersPagination {
+  current_page: number;
+  last_page: number;
+  per_page: number;
+  total: number;
+  from: number | null;
+  to: number | null;
+}
+
+/**
+ * Respuesta paginada de usuarios administrativos.
+ */
+export interface AdminUsersResponse {
+  data: AdminUser[];
+  meta: AdminUsersPagination;
+}

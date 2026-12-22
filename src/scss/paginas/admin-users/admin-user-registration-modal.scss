@@ -1,0 +1,231 @@
+@use '../../base/variables' as v;
+@use '../../base/mixins' as m;
+
+// ============================================
+// MODAL DE REGISTRO DE USUARIOS
+// ============================================
+
+.admin-user-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: v.$spacing-md;
+
+    background-color: rgba(23, 43, 77, 0.55);
+}
+
+// ============================================
+// CONTENEDOR DEL MODAL
+// ============================================
+
+.admin-user-modal {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    max-width: 58rem;
+    max-height: calc(100vh - 3.2rem);
+    padding: v.$spacing-lg;
+
+    background-color: v.$color-surface;
+    border-radius: v.$radius-lg;
+
+    overflow: hidden;
+
+    @include m.shadow(lg);
+
+    @include m.media-tablet {
+        padding: v.$spacing-xl;
+    }
+}
+
+// ============================================
+// ENCABEZADO
+// ============================================
+
+.admin-user-modal__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: v.$spacing-md;
+
+    margin-bottom: v.$spacing-xl;
+}
+
+.admin-user-modal__title {
+    margin-bottom: v.$spacing-xs;
+
+    color: v.$color-text-primary;
+    font-size: 2rem;
+    font-weight: v.$font-weight-semibold;
+
+    @include m.media-tablet {
+        font-size: 2.2rem;
+    }
+}
+
+.admin-user-modal__description {
+    color: v.$color-text-secondary;
+    font-size: 1.3rem;
+    line-height: 1.5;
+}
+
+// ============================================
+// BOTÓN PARA CERRAR EL MODAL
+// ============================================
+
+.admin-user-modal__close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    width: 3.6rem;
+    height: 3.6rem;
+    padding: 0;
+
+    color: v.$color-text-secondary;
+    background: transparent;
+    border: none;
+    border-radius: v.$radius-sm;
+
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+        color: v.$color-text-primary;
+        background-color: v.$color-background;
+    }
+
+    &:focus-visible {
+        @include m.focus-ring;
+    }
+
+    &:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+    }
+}
+
+// ============================================
+// FORMULARIO
+// ============================================
+
+.admin-user-form {
+    display: flex;
+    flex-direction: column;
+    gap: v.$spacing-lg;
+
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: v.$spacing-xs;
+}
+
+// ============================================
+// DISTRIBUCIÓN DE CAMPOS
+// ============================================
+
+.admin-user-form__row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: v.$spacing-lg;
+
+    @include m.media-tablet {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+// ============================================
+// CAMPOS CON ERROR
+// ============================================
+
+.form-field__input--error {
+    border-color: v.$color-danger;
+
+    &:focus {
+        box-shadow: 0 0 0 3px rgba(214, 69, 69, 0.12);
+    }
+}
+
+// ============================================
+// VISIBILIDAD DE LAS CONTRASEÑAS
+// ============================================
+
+.admin-user-form__password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.admin-user-form__password-wrapper .form-field__input {
+    min-height: 4.8rem;
+    padding-right: 4.8rem;
+}
+
+.admin-user-form__password-toggle {
+    position: absolute;
+    right: 1.2rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 3.2rem;
+    height: 3.2rem;
+    padding: 0;
+
+    color: v.$color-text-secondary;
+    background: transparent;
+    border: none;
+    border-radius: v.$radius-sm;
+
+    cursor: pointer;
+
+    &:hover {
+        color: v.$color-primary;
+    }
+
+    &:focus-visible {
+        @include m.focus-ring;
+    }
+}
+
+// ============================================
+// MENSAJE GENERAL DE ERROR
+// ============================================
+
+.admin-user-form__error {
+    padding: v.$spacing-sm v.$spacing-md;
+
+    color: v.$color-danger;
+    background-color: v.$color-danger-light;
+    border-radius: v.$radius-sm;
+
+    font-size: 1.3rem;
+    line-height: 1.5;
+}
+
+// ============================================
+// ACCIONES DEL FORMULARIO
+// ============================================
+
+.admin-user-form__actions {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: v.$spacing-sm;
+
+    margin-top: v.$spacing-sm;
+
+    .button {
+        min-height: 4.4rem;
+    }
+
+    @include m.media-phone {
+        flex-direction: row;
+        justify-content: flex-end;
+    }
+}

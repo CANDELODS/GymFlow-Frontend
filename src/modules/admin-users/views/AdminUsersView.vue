@@ -24,6 +24,35 @@
       </p>
     </Transition>
 
+    <!-- Buscador -->
+    <div class="admin-users-page__search">
+      <label for="admin-user-search">Buscar usuario</label>
+
+      <input
+        id="admin-user-search"
+        v-model="searchQuery"
+        type="search"
+        placeholder="Escribe un nombre de usuario..."
+        autocomplete="off"
+      />
+    </div>
+
+    <p v-if="usersError" class="admin-users-page__error" role="alert">
+      {{ usersError }}
+    </p>
+
+    <!-- Tabla de usuarios administrativos -->
+    <AdminUsersTable
+      :users="users"
+      :is-loading="isUsersLoading"
+      :current-page="pagination.current_page"
+      :last-page="pagination.last_page"
+      :total="pagination.total"
+      :from="pagination.from"
+      :to="pagination.to"
+      @page-change="loadUsers"
+    />
+
     <!-- Modal de registro -->
     <AdminUserRegistrationModal
       v-if="isModalOpen"
@@ -36,25 +65,109 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onBeforeUnmount } from "vue";
+import { ref, reactive, onMounted, onBeforeUnmount, watch } from "vue";
 import { isAxiosError } from "axios";
 import { Plus } from "lucide-vue-next";
 
+import AdminUsersTable from "@/modules/admin-users/components/AdminUsersTable.vue";
 import AdminUserRegistrationModal from "@/modules/admin-users/components/AdminUserRegistrationModal.vue";
+
 import { adminUserService } from "@/modules/admin-users/services/adminUserService";
 
-import type { RegisterAdminUserData } from "@/modules/admin-users/types/adminUser";
+import type {
+  AdminUser,
+  AdminUsersPagination,
+  RegisterAdminUserData,
+} from "@/modules/admin-users/types/adminUser";
+
 import type { ValidationErrorResponse } from "@/modules/auth/types/auth";
 
-// Estado de la vista.
+// Estado del modal y registro.
 const isModalOpen = ref(false);
 const isLoading = ref(false);
+
+// Estado de la consulta.
+const users = ref<AdminUser[]>([]);
+const isUsersLoading = ref(false);
+const usersError = ref("");
+const searchQuery = ref("");
+
+// Información de paginación.
+const pagination = reactive<AdminUsersPagination>({
+  current_page: 1,
+  last_page: 1,
+  per_page: 5,
+  total: 0,
+  from: null,
+  to: null,
+});
 
 // Temporizador para ocultar el mensaje de éxito.
 let successTimeout: ReturnType<typeof setTimeout> | null = null;
 
+// Temporizador para controlar la búsqueda.
+let searchTimeout: ReturnType<typeof setTimeout> | null = null;
+
 const errorMessage = ref("");
 const successMessage = ref("");
+
+// ============================================
+// CONSULTA DE USUARIOS
+// ============================================
+
+// Obtiene los usuarios administrativos desde el backend.
+async function loadUsers(page = 1): Promise<void> {
+  usersError.value = "";
+  isUsersLoading.value = true;
+
+  try {
+    const response = await adminUserService.getAll({
+      usuario: searchQuery.value.trim() || undefined,
+      page,
+    });
+
+    users.value = response.data;
+
+    //Copiamos las propiedades de paginación del backend al objeto reactivo.
+    Object.assign(pagination, response.meta);
+  } catch (error) {
+    if (isAxiosError(error)) {
+      usersError.value =
+        error.response?.data?.message ??
+        "No fue posible consultar los usuarios administrativos.";
+    } else {
+      usersError.value = "Ocurrió un error inesperado.";
+    }
+  } finally {
+    isUsersLoading.value = false;
+  }
+}
+
+// Consultamos los usuarios al entrar en la vista.
+onMounted(() => {
+  loadUsers();
+});
+
+// ============================================
+// BÚSQUEDA
+// ============================================
+
+// Reinicia la paginación cuando cambia el término de búsqueda.
+// Esperamos 400 ms para evitar realizar una petición por cada tecla.
+watch(searchQuery, () => {
+  if (searchTimeout) {
+    clearTimeout(searchTimeout);
+  }
+
+  searchTimeout = setTimeout(() => {
+    loadUsers(1);
+    searchTimeout = null;
+  }, 400);
+});
+
+// ============================================
+// REGISTRO DE USUARIOS
+// ============================================
 
 // Abre el modal de registro.
 function openModal(): void {
@@ -85,6 +198,9 @@ async function handleRegister(userData: RegisterAdminUserData): Promise<void> {
     // Cerramos el modal y mostramos el mensaje de éxito.
     isModalOpen.value = false;
     showSuccessMessage("El usuario administrativo se registró correctamente.");
+
+    // Actualizamos la tabla para incluir el nuevo usuario.
+    await loadUsers(1);
   } catch (error) {
     // Gestionamos los errores devueltos por Laravel.
     if (isAxiosError<ValidationErrorResponse>(error)) {
@@ -102,14 +218,16 @@ async function handleRegister(userData: RegisterAdminUserData): Promise<void> {
       errorMessage.value = "Ocurrió un error inesperado.";
     }
   } finally {
-    // Finalizamos el estado de carga.
     isLoading.value = false;
   }
 }
 
+// ============================================
+// NOTIFICACIONES
+// ============================================
+
 // Muestra el mensaje de éxito y lo oculta automáticamente.
 function showSuccessMessage(message: string): void {
-  // Cancelamos cualquier temporizador anterior.
   if (successTimeout) {
     clearTimeout(successTimeout);
   }
@@ -122,10 +240,17 @@ function showSuccessMessage(message: string): void {
   }, 4000);
 }
 
-// Limpiamos el temporizador al desmontar el componente.
+// ============================================
+// LIMPIEZA DE TEMPORIZADORES
+// ============================================
+
 onBeforeUnmount(() => {
   if (successTimeout) {
     clearTimeout(successTimeout);
+  }
+
+  if (searchTimeout) {
+    clearTimeout(searchTimeout);
   }
 });
 </script>

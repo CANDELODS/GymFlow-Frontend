@@ -1,0 +1,126 @@
+@use '../../base/variables' as v;
+@use '../../base/mixins' as m;
+
+// ============================================
+// BUSCADOR
+// ============================================
+
+.admin-users-page__search {
+    display: flex;
+    flex-direction: column;
+    gap: v.$spacing-xs;
+
+    margin-top: v.$spacing-lg;
+
+    label {
+        color: v.$color-text-primary;
+        font-size: 1.3rem;
+        font-weight: v.$font-weight-medium;
+    }
+
+    input {
+        width: 100%;
+        max-width: 42rem;
+        min-height: 4.4rem;
+        padding: v.$spacing-sm v.$spacing-md;
+
+        color: v.$color-text-primary;
+        background-color: v.$color-surface;
+        border: 1px solid v.$color-border;
+        border-radius: v.$radius-sm;
+
+        font-size: 1.4rem;
+
+        &:focus {
+            outline: none;
+            border-color: v.$color-primary;
+            @include m.focus-ring;
+        }
+    }
+}
+
+
+// ============================================
+// ENCABEZADO DE LA VISTA
+// ============================================
+
+.admin-users-page__header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: v.$spacing-md;
+
+    margin-bottom: v.$spacing-lg;
+
+    @include m.media-tablet {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .button {
+        flex-shrink: 0;
+    }
+}
+
+.admin-users-page__title {
+    margin-bottom: v.$spacing-xs;
+
+    color: v.$color-text-primary;
+    font-size: 2.2rem;
+    font-weight: v.$font-weight-semibold;
+
+    @include m.media-tablet {
+        font-size: 2.4rem;
+    }
+}
+
+.admin-users-page__description {
+    color: v.$color-text-secondary;
+    font-size: 1.4rem;
+    line-height: 1.5;
+}
+
+// ============================================
+// NOTIFICACIONES
+// ============================================
+
+.admin-users-page__success {
+    margin-bottom: v.$spacing-md;
+    padding: v.$spacing-sm v.$spacing-md;
+
+    color: v.$color-success;
+    background-color: v.$color-success-light;
+    border-radius: v.$radius-sm;
+
+    font-size: 1.3rem;
+}
+
+.admin-users-page__error {
+    margin-top: v.$spacing-md;
+    padding: v.$spacing-sm v.$spacing-md;
+
+    color: v.$color-danger;
+    background-color: v.$color-danger-light;
+    border-radius: v.$radius-sm;
+
+    font-size: 1.3rem;
+    line-height: 1.5;
+}
+
+// ============================================
+// TRANSICIÓN DE NOTIFICACIONES
+// ============================================
+
+.notification-enter-active,
+.notification-leave-active {
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease;
+}
+
+.notification-enter-from,
+.notification-leave-to {
+    opacity: 0;
+    transform: translateY(-10px);
+}
