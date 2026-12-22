@@ -6,7 +6,7 @@ GymFlow Frontend utiliza **Playwright Test** para implementar pruebas automatiza
 
 Estas pruebas permiten verificar el comportamiento de la aplicación desde la perspectiva del usuario, interactuando con la interfaz mediante un navegador y comprobando la comunicación con el backend.
 
-La estrategia actual se centra en verificar los flujos de autenticación, la gestión de sesiones, el cambio de contraseña y el registro de usuarios administrativos, incluyendo las validaciones de sus formularios y las restricciones de acceso según el rol del usuario.
+La estrategia actual se centra en verificar los flujos de autenticación, la gestión de sesiones, el cambio de contraseña y la gestión de usuarios administrativos, incluyendo el registro, la consulta, las validaciones de sus formularios y las restricciones de acceso según el rol del usuario.
 
 ## 2. Objetivos
 
@@ -17,6 +17,7 @@ La implementación de pruebas E2E tiene los siguientes objetivos:
 - Detectar errores en los flujos de autenticación y gestión de sesiones.
 - Validar las restricciones de acceso a las rutas protegidas.
 - Comprobar las validaciones de los formularios desde la perspectiva del usuario.
+- Verificar la presentación, búsqueda y paginación de los usuarios administrativos.
 - Facilitar la detección de regresiones cuando se incorporen nuevos cambios.
 
 ## 3. Herramientas utilizadas
@@ -43,6 +44,7 @@ La estructura actual es la siguiente:
 tests/
 └── e2e/
     ├── admin-users/
+    │   ├── consult-admin-users.spec.ts
     │   └── register-admin-user.spec.ts
     ├── auth/
     │   ├── auth.setup.ts
@@ -134,7 +136,7 @@ Este procedimiento se realiza para generar tres estados independientes:
 | Archivo | Propósito |
 |---|---|
 | `owner.json` | Estado de autenticación utilizado en escenarios que necesitan una sesión del dueño y no invalidan esa sesión. |
-| `owner-logout-02.json` | Estado independiente para escenarios que realizan el cierre de sesión correspondiente a SES-02. |
+| `owner-logout-02.json` | Estado independiente para el escenario SES-02, que realiza el cierre de sesión. |
 | `owner-logout-05.json` | Estado independiente para el escenario SES-05, que también realiza el cierre de sesión. |
 
 ### 6.1. Almacenamiento de estados
@@ -163,7 +165,9 @@ Cuando un escenario cierra sesión, Laravel invalida la sesión correspondiente.
 
 ## 7. Cobertura actual
 
-La suite automatizada cuenta actualmente con **41 escenarios de prueba**, distribuidos en cuatro grupos funcionales.
+La suite automatizada cuenta actualmente con **49 escenarios funcionales**, distribuidos en cinco grupos.
+
+Adicionalmente, Playwright ejecuta una prueba de preparación de sesiones de autenticación, por lo que el listado completo contiene 50 pruebas.
 
 ### 7.1. Inicio de sesión (AUTH)
 
@@ -205,21 +209,21 @@ Estos escenarios comprueban la persistencia de la autenticación, el comportamie
 
 Archivo: `tests/e2e/auth/change-password.spec.ts`
 
-Contiene ocho escenarios identificados mediante el prefijo `CP`.
+Contiene siete escenarios identificados mediante el prefijo `CP`.
 
-Estos escenarios se concentran en las validaciones del formulario de cambio de contraseña, incluyendo:
+| Código | Escenario |
+|---|---|
+| CP-01 | Acceso al formulario de cambio de contraseña. |
+| CP-02 | Validación cuando los tres campos están vacíos. |
+| CP-03 | Validación de la longitud mínima de la nueva contraseña. |
+| CP-04 | Validación de la presencia de al menos un número. |
+| CP-05 | Validación de la presencia de al menos un carácter especial. |
+| CP-06 | Validación de coincidencia entre la nueva contraseña y su confirmación. |
+| CP-07 | Validación para impedir que la nueva contraseña sea igual a la actual. |
 
-- Campos obligatorios.
-- Longitud mínima de la nueva contraseña.
-- Presencia de al menos un número.
-- Presencia de al menos un carácter especial.
-- Coincidencia entre la nueva contraseña y su confirmación.
-- Diferencia entre la contraseña actual y la nueva.
-- Validación de los datos introducidos antes de procesar la solicitud.
+Estos escenarios verifican que el formulario impida continuar cuando los datos no cumplen las condiciones establecidas para el cambio de contraseña.
 
-Las pruebas verifican que el formulario impida continuar cuando los datos no cumplen las condiciones establecidas.
-
-### 7.4. Usuarios administrativos (AU)
+### 7.4. Usuarios administrativos: registro (AU)
 
 Archivo: `tests/e2e/admin-users/register-admin-user.spec.ts`
 
@@ -232,7 +236,7 @@ Estos escenarios verifican el proceso de registro de usuarios administrativos, l
 | AU-01 a AU-11 | Acceso al módulo, apertura del formulario, campos obligatorios, validaciones de usuario y contraseña, confirmación, registro exitoso y rechazo de usuarios duplicados. |
 | AU-12 | Cancelación del registro mediante el botón correspondiente. |
 | AU-13 | Cierre del modal de registro. |
-| AU-14 | Mostrar y ocultar la contraseña. |
+| AU-14 | Mostrar y ocultar las contraseñas. |
 | AU-15 | Selección del rol del usuario administrativo. |
 | AU-16 | Selección del estado inicial de la cuenta. |
 | AU-17 | Registro de un usuario con rol Dueño y estado Inactivo, y rechazo de su inicio de sesión. |
@@ -241,17 +245,42 @@ Estos escenarios verifican el proceso de registro de usuarios administrativos, l
 
 Estos escenarios comprueban que el registro se realice de acuerdo con las reglas establecidas, que los usuarios inactivos no puedan autenticarse y que el acceso al módulo esté limitado al rol Dueño, incluso cuando se intenta acceder mediante la URL directa.
 
-### 7.5. Resumen de cobertura
+### 7.5. Usuarios administrativos: consulta (AUC)
+
+Archivo: `tests/e2e/admin-users/consult-admin-users.spec.ts`
+
+Contiene nueve escenarios identificados mediante el prefijo `AUC`.
+
+Estos escenarios verifican la consulta de los usuarios administrativos registrados, la presentación de la información y el funcionamiento de los mecanismos de búsqueda y paginación.
+
+| Código | Escenario |
+|---|---|
+| AUC-01 | El dueño puede consultar los usuarios administrativos registrados. |
+| AUC-02 | La tabla muestra las columnas correspondientes a los usuarios administrativos. |
+| AUC-03 | La tabla muestra correctamente la información de los usuarios administrativos. |
+| AUC-04 | El dueño puede buscar usuarios administrativos por su nombre de usuario. |
+| AUC-05 | El buscador muestra el estado vacío cuando no encuentra usuarios. |
+| AUC-06 | El dueño puede navegar a la página siguiente de usuarios administrativos. |
+| AUC-07 | El dueño puede regresar a la página anterior de usuarios administrativos. |
+| AUC-08 | La búsqueda reinicia la paginación a la primera página. |
+| AUC-09 | La tabla diferencia visualmente usuarios activos e inactivos. |
+
+Estos escenarios comprueban que la información de los usuarios administrativos se presente correctamente y que las funcionalidades de búsqueda, paginación e identificación de estados funcionen de acuerdo con lo esperado.
+
+### 7.6. Resumen de cobertura
 
 La distribución actual de los escenarios automatizados es la siguiente:
 
-| Grupo funcional | Cantidad de escenarios |
+| Grupo funcional | Cantidad |
 |---|---:|
 | Inicio de sesión (AUTH) | 8 |
 | Gestión de sesión (SES) | 6 |
-| Cambio de contraseña (CP) | 8 |
-| Usuarios administrativos (AU) | 19 |
-| **Total** | **41** |
+| Cambio de contraseña (CP) | 7 |
+| Registro de usuarios administrativos (AU) | 19 |
+| Consulta de usuarios administrativos (AUC) | 9 |
+| **Total de escenarios funcionales** | **49** |
+| Preparación de sesiones (setup) | 1 |
+| **Total de pruebas Playwright** | **50** |
 
 La cobertura se ampliará progresivamente conforme se implementen los demás módulos funcionales de GymFlow.
 
@@ -267,7 +296,15 @@ npx playwright test
 
 Este comando ejecuta el proceso de preparación de sesiones y posteriormente los escenarios E2E.
 
-### 8.2. Ejecutar un archivo específico
+### 8.2. Listar los escenarios disponibles
+
+```bash
+npx playwright test --list
+```
+
+Permite consultar los archivos de prueba y los escenarios registrados por Playwright sin ejecutarlos.
+
+### 8.3. Ejecutar un archivo específico
 
 Para ejecutar únicamente las pruebas de inicio de sesión:
 
@@ -287,6 +324,12 @@ Para ejecutar las pruebas de registro de usuarios administrativos:
 npx playwright test tests/e2e/admin-users/register-admin-user.spec.ts
 ```
 
+Para ejecutar las pruebas de consulta de usuarios administrativos:
+
+```bash
+npx playwright test tests/e2e/admin-users/consult-admin-users.spec.ts
+```
+
 También es posible ejecutar un escenario específico utilizando su identificador. Por ejemplo, para AU-17:
 
 ```bash
@@ -299,7 +342,7 @@ Para ejecutar las pruebas de sesión:
 npx playwright test tests/e2e/session/session.spec.ts
 ```
 
-### 8.3. Mostrar el navegador durante la ejecución
+### 8.4. Mostrar el navegador durante la ejecución
 
 ```bash
 npx playwright test --headed
@@ -307,7 +350,7 @@ npx playwright test --headed
 
 Esta opción permite observar las interacciones realizadas por Playwright en el navegador.
 
-### 8.4. Abrir la interfaz de Playwright
+### 8.5. Abrir la interfaz de Playwright
 
 ```bash
 npx playwright test --ui
@@ -315,7 +358,7 @@ npx playwright test --ui
 
 Permite ejecutar y consultar los escenarios mediante la interfaz interactiva de Playwright.
 
-### 8.5. Consultar el informe HTML
+### 8.6. Consultar el informe HTML
 
 Después de ejecutar las pruebas, se puede abrir el informe mediante:
 

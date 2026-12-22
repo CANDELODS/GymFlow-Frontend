@@ -34,16 +34,19 @@ gymflow-frontend/
 │   │   │   └── views/
 │   │   └── admin-users/
 │   │       ├── components/
+│   │       │   ├── AdminUserRegistrationModal.vue
+│   │       │   └── AdminUsersTable.vue
 │   │       ├── composables/
 │   │       ├── services/
 │   │       ├── types/
 │   │       └── views/
-│   │           
+│   │           └── AdminUsersView.vue
 │   ├── router/
 │   ├── scss/
 │   │   ├── base/
 │   │   ├── ui/
 │   │   ├── paginas/
+│   │   │   └── admin-users/
 │   │   └── app.scss
 │   ├── services/
 │   ├── stores/
@@ -54,13 +57,14 @@ gymflow-frontend/
 ├── tests/
 │   └── e2e/
 │       ├── admin-users/
-│       │   └── register-admin-user.spec.ts
+│       │   ├── register-admin-user.spec.ts
+│       │   └── consult-admin-users.spec.ts
 │       ├── auth/
-│       │   ├── login.spec.ts
-│       │   └── change-password.spec.ts
-│       ├── session/
-│       │   └── session.spec.ts
-│       └── auth.setup.ts
+│       │   ├── auth.setup.ts
+│       │   ├── change-password.spec.ts
+│       │   └── login.spec.ts
+│       └── session/
+│           └── session.spec.ts
 ├── playwright.config.ts
 ├── .env.example
 ├── .env.example.test
@@ -119,9 +123,14 @@ La estructura interna de los módulos puede incluir:
 
 El módulo `auth/` contiene los elementos relacionados con la autenticación de usuarios, incluyendo el inicio de sesión, el cierre de sesión y el cambio de contraseña.
 
-El módulo `admin-users/` agrupa los elementos relacionados con la gestión de usuarios administrativos. Actualmente implementa el registro de nuevas cuentas, incluyendo la validación de los datos del formulario y la comunicación con el backend.
+El módulo `admin-users/` agrupa los elementos relacionados con la gestión de usuarios administrativos. Actualmente implementa el registro y la consulta de cuentas, incluyendo la validación de los datos del formulario, la búsqueda por nombre de usuario y la paginación de resultados.
 
-La vista `AdminUsersView.vue` coordina el proceso de registro mediante el componente `AdminUserRegistrationModal.vue`, mientras que `useAdminUserValidation.ts` concentra las validaciones del formulario y `adminUserService.ts` gestiona la comunicación con el endpoint correspondiente del backend.
+La vista `AdminUsersView.vue` coordina las operaciones del módulo y utiliza los siguientes componentes:
+
+- `AdminUserRegistrationModal.vue`: presenta el formulario para registrar nuevas cuentas administrativas.
+- `AdminUsersTable.vue`: muestra los usuarios administrativos registrados, sus roles y estados, e incorpora los controles visuales destinados a las futuras operaciones de edición y cambio de estado.
+
+El composable `useAdminUserValidation.ts` concentra las validaciones del formulario de registro, mientras que `adminUserService.ts` gestiona la comunicación con los endpoints del backend para registrar y consultar usuarios administrativos.
 
 El acceso a este módulo está restringido al rol Dueño, tanto mediante las opciones de navegación como mediante las restricciones de las rutas.
 
@@ -254,7 +263,7 @@ Su estructura se organiza por funcionalidades:
 |---|---|
 | `tests/e2e/auth/` | Contiene las pruebas relacionadas con la autenticación, incluyendo el inicio de sesión, sus validaciones y el cambio de contraseña. |
 | `tests/e2e/session/` | Contiene las pruebas relacionadas con la gestión y recuperación de la sesión del usuario. |
-| `tests/e2e/admin-users/` | Contiene las pruebas relacionadas con el registro de usuarios administrativos, sus validaciones y las restricciones de acceso según el rol. |
+| `tests/e2e/admin-users/` | Contiene las pruebas relacionadas con el registro y la consulta de usuarios administrativos, incluyendo sus validaciones, búsqueda, paginación y restricciones de acceso según el rol. |
 | `tests/e2e/auth.setup.ts` | Prepara los estados de autenticación que utilizan las pruebas que requieren una sesión iniciada. |
 
 Los archivos de prueba utilizan la extensión `.spec.ts` y agrupan los escenarios correspondientes a cada funcionalidad.

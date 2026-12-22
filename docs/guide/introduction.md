@@ -80,14 +80,15 @@ El proyecto utiliza las siguientes tecnologías y herramientas:
 
 El desarrollo del Frontend se realiza de manera progresiva, siguiendo los módulos y requisitos establecidos en la especificación del software.
 
+
 Actualmente se encuentran implementados los siguientes módulos y funcionalidades:
 
 - **Autenticación:** inicio y cierre de sesión, cambio de contraseña, recuperación de la sesión autenticada y control de acceso a las rutas según el rol del usuario.
-- **Usuarios administrativos:** registro de cuentas administrativas por parte del Dueño, con selección del rol y estado inicial de la cuenta. El acceso a este módulo está restringido al Dueño. Las cuentas inactivas no pueden iniciar sesión en el sistema.
+- **Usuarios administrativos:** registro y consulta de cuentas administrativas por parte del Dueño. La consulta permite visualizar los usuarios registrados, filtrar por nombre de usuario y navegar entre los resultados mediante paginación. El acceso al módulo está restringido al Dueño. Las cuentas inactivas no pueden iniciar sesión en el sistema.
 
-También se encuentra configurada una estrategia de pruebas automatizadas de extremo a extremo (E2E) mediante Playwright. Estas pruebas verifican los flujos de autenticación, cambio de contraseña, registro de usuarios administrativos, validaciones de formularios y restricciones de acceso según el rol del usuario.
+También se encuentra configurada una estrategia de pruebas automatizadas de extremo a extremo (E2E) mediante Playwright. Estas pruebas verifican los flujos de autenticación, cambio de contraseña, registro y consulta de usuarios administrativos, validaciones de formularios, búsqueda, paginación y restricciones de acceso según el rol del usuario.
 
-La suite de pruebas E2E cuenta actualmente con **41 pruebas aprobadas**, correspondientes a las funcionalidades implementadas hasta el momento.
+La suite de pruebas E2E cuenta actualmente con **50 pruebas aprobadas**, correspondientes a las funcionalidades implementadas hasta el momento.
 
 Los demás módulos funcionales se incorporarán progresivamente, de acuerdo con los requisitos definidos para el sistema.
 
